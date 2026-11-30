@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Klocman.Tools;
 using Microsoft.Win32.TaskScheduler;
@@ -125,11 +126,32 @@ namespace UninstallTools.Startup
                         regOpened = true;
                     }
                 }
-                else if (!string.IsNullOrEmpty(item.FullLongName))
-                    WindowsTools.OpenExplorerFocusedOnObject(item.FullLongName);
-                else if (!string.IsNullOrEmpty(item.CommandFilePath))
-                    WindowsTools.OpenExplorerFocusedOnObject(item.CommandFilePath);
+                else
+                {
+                    var path = GetPathToShowInExplorer(item);
+                    if (path != null)
+                        WindowsTools.OpenExplorerFocusedOnObject(path);
+                }
             }
+        }
+
+        /// <summary>
+        /// File or folder to select in Explorer when opening the location of the entry, or null if there is none.
+        /// FullLongName is only a path on disk for some entries. For tasks, services and browser helpers it's
+        /// a name like "Task\Folder\Name", and Explorer opens an unrelated folder (the Desktop) when given one.
+        /// </summary>
+        internal static string GetPathToShowInExplorer(StartupEntryBase entry)
+        {
+            if (PathExists(entry.FullLongName))
+                return entry.FullLongName;
+            if (PathExists(entry.CommandFilePath))
+                return entry.CommandFilePath;
+            return null;
+        }
+
+        private static bool PathExists(string path)
+        {
+            return !string.IsNullOrEmpty(path) && (File.Exists(path) || Directory.Exists(path));
         }
     }
 }
