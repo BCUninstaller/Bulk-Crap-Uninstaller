@@ -65,13 +65,15 @@ namespace UninstallTools.Startup.Task
 
         public override bool StillExists()
         {
-            return TaskService.Instance.FindTask(SourceTask.Name) != null;
+            return TaskService.Instance.GetTask(SourceTask.Path) != null;
         }
 
         public override void CreateBackup(string backupPath)
         {
+            // Include the folders, tasks in different folders can have the same name. Root tasks keep the plain name.
+            var taskPathName = SourceTask.Path.TrimStart('\\').Replace("\\", " - ");
             File.WriteAllText(
-                Path.Combine(backupPath, Localisation.Startup_ShortName_Task + " - " + EntryLongName + ".xml"),
+                Path.Combine(backupPath, Localisation.Startup_ShortName_Task + " - " + taskPathName + ".xml"),
                 SourceTask.Xml);
         }
     }
