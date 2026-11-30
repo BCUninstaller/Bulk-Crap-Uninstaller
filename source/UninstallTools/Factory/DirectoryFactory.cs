@@ -194,7 +194,7 @@ namespace UninstallTools.Factory
             DirectoryInfo directory, int level, ICollection<string> dirsToSkip)
         {
             // Level 0 is for the pf folder itself. First subfolder is level 1.
-            if (level > 2 || dirsToSkip.Any(x => directory.FullName.Contains(x, StringComparison.InvariantCultureIgnoreCase)))
+            if (level > 2 || IsSkipped(directory, dirsToSkip))
                 return;
 
             // Get contents of this installDir
@@ -253,6 +253,39 @@ namespace UninstallTools.Factory
                 ExecutableAttributeExtractor.FillInformationFromFileAttribs(entry, compareBestMatchFile.FullName, false);
 
                 results.Add(entry);
+            }
+        }
+
+        /// <summary>
+        /// Check the folder a junction or symbolic link points to as well, or a link to the install location of
+        /// an already listed application shows up as a second, unregistered copy of it.
+        /// </summary>
+        private static bool IsSkipped(DirectoryInfo directory, ICollection<string> dirsToSkip)
+        {
+            var linkTarget = GetLinkTarget(directory);
+            return dirsToSkip.Any(x => directory.FullName.Contains(x, StringComparison.InvariantCultureIgnoreCase)
+                                       || linkTarget?.Contains(x, StringComparison.InvariantCultureIgnoreCase) == true);
+        }
+
+        /// <summary>
+        /// Final target of a junction or symbolic link, or null if the directory is not a link or the link is broken.
+        /// </summary>
+        private static string GetLinkTarget(DirectoryInfo directory)
+        {
+            try
+            {
+                if (!directory.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    return null;
+
+                return directory.ResolveLinkTarget(true)?.FullName;
+            }
+            catch (IOException)
+            {
+                return null;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return null;
             }
         }
 
