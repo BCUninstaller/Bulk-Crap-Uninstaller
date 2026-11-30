@@ -65,7 +65,7 @@ namespace UninstallTools.Startup.Task
 
         public override bool StillExists()
         {
-            return TaskService.Instance.FindTask(SourceTask.Name) != null;
+            return TaskService.Instance.GetTask(SourceTask.Path) != null;
         }
 
         public override void CreateBackup(string backupPath)
