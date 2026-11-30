@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Microsoft.Win32.TaskScheduler;
@@ -50,6 +51,31 @@ namespace BulkCrapUninstallerTests
 
             Assert.IsFalse(deletedEntry.StillExists());
             Assert.IsTrue(keptEntry.StillExists());
+        }
+
+        [TestMethod]
+        public void CreateBackup_KeepsBothTasks_WhenTwoFoldersHaveTaskWithSameName()
+        {
+            using var firstFolder = new TemporaryTaskFolder();
+            using var secondFolder = new TemporaryTaskFolder();
+            var taskName = firstFolder.AddTask();
+            secondFolder.AddTask(taskName);
+            var backupDirectory = Directory.CreateTempSubdirectory("BCU-test-");
+
+            try
+            {
+                FindEntry(firstFolder, taskName).CreateBackup(backupDirectory.FullName);
+                FindEntry(secondFolder, taskName).CreateBackup(backupDirectory.FullName);
+
+                var backups = backupDirectory.GetFiles().Select(x => File.ReadAllText(x.FullName)).ToList();
+                Assert.AreEqual(2, backups.Count);
+                Assert.IsTrue(backups.Any(x => x.Contains(firstFolder.ExecutablePath, StringComparison.OrdinalIgnoreCase)));
+                Assert.IsTrue(backups.Any(x => x.Contains(secondFolder.ExecutablePath, StringComparison.OrdinalIgnoreCase)));
+            }
+            finally
+            {
+                backupDirectory.Delete(true);
+            }
         }
 
         private static TaskEntry FindEntry(TemporaryTaskFolder folder, string taskName)
