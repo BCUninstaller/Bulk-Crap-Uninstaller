@@ -781,6 +781,29 @@ namespace BulkCrapUninstaller.Forms
             exportDialog.ShowDialog();
         }
 
+        private void printListToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!_listView.FilteredUninstallers.Any())
+                return;
+
+            try
+            {
+                using var printer = new UninstallerListPrinter(uninstallerObjectListView);
+                using var dialog = new PrintDialog
+                {
+                    Document = printer.Document,
+                    UseEXDialog = true,
+                    AllowPrintToFile = true
+                };
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                    printer.Print();
+            }
+            catch (SystemException ex)
+            {
+                PremadeDialogs.GenericError(ex);
+            }
+        }
+
         private void fileToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
         {
             var anySelected = _listView.SelectedUninstallerCount > 0;
@@ -789,6 +812,7 @@ namespace BulkCrapUninstaller.Forms
 
             exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Enabled =
                 _listView.SelectedUninstallers.Any(x => x.UninstallerKind == UninstallerType.StoreApp);
+            printListToolStripMenuItem.Enabled = _listView.FilteredUninstallers.Any();
         }
 
         private void HandleListViewMenuKeystroke(object sender, KeyEventArgs e)

@@ -811,4 +811,13 @@ You can try disabling collision detection in the settings, but it is not recomme
   <data name="IntegrityColumn_Good" xml:space="preserve">
     <value>Good</value>
   </data>
+  <data name="PrintList_Generated" xml:space="preserve">
+    <value>Generated {0}</value>
+  </data>
+  <data name="PrintList_PageNumber" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="PrintList_Title" xml:space="preserve">
+    <value>Application list</value>
+  </data>
 </root>

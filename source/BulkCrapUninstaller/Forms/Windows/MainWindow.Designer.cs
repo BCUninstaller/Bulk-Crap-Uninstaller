@@ -129,6 +129,7 @@ namespace BulkCrapUninstaller.Forms
             exportSelectedToolStripMenuItem = new ToolStripMenuItem();
             exportToABatchUninstallScriptToolStripMenuItem = new ToolStripMenuItem();
             exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem = new ToolStripMenuItem();
+            printListToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator10 = new ToolStripSeparator();
             exitToolStripMenuItem = new ToolStripMenuItem();
             viewToolStripMenuItem = new ToolStripMenuItem();
@@ -907,7 +908,7 @@ namespace BulkCrapUninstaller.Forms
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { reloadUninstallersToolStripMenuItem, toolStripSeparator1, loadUninstallerListToolStripMenuItem, toolStripSeparator30, exportSelectedToolStripMenuItem, exportToABatchUninstallScriptToolStripMenuItem, exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem, toolStripSeparator10, exitToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { reloadUninstallersToolStripMenuItem, toolStripSeparator1, loadUninstallerListToolStripMenuItem, toolStripSeparator30, exportSelectedToolStripMenuItem, exportToABatchUninstallScriptToolStripMenuItem, exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem, printListToolStripMenuItem, toolStripSeparator10, exitToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             resources.ApplyResources(fileToolStripMenuItem, "fileToolStripMenuItem");
             fileToolStripMenuItem.DropDownOpening += fileToolStripMenuItem_DropDownOpening;
@@ -951,6 +952,13 @@ namespace BulkCrapUninstaller.Forms
             exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Name = "exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem";
             resources.ApplyResources(exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem, "exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem");
             exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Click += exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem_Click;
+            // 
+            // printListToolStripMenuItem
+            // 
+            printListToolStripMenuItem.Name = "printListToolStripMenuItem";
+            printListToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.P;
+            resources.ApplyResources(printListToolStripMenuItem, "printListToolStripMenuItem");
+            printListToolStripMenuItem.Click += printListToolStripMenuItem_Click;
             // 
             // toolStripSeparator10
             // 
@@ -1652,6 +1660,7 @@ namespace BulkCrapUninstaller.Forms
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem reloadUninstallersToolStripMenuItem;
         private ToolStripMenuItem exportSelectedToolStripMenuItem;
+        private ToolStripMenuItem printListToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem exitToolStripMenuItem;
         private ToolStripMenuItem viewToolStripMenuItem;
