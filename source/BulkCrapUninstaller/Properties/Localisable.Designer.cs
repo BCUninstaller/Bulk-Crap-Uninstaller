@@ -1963,5 +1963,23 @@ namespace BulkCrapUninstaller.Properties {
                 return ResourceManager.GetString("UninstallProgressWindow_Uninstalling", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Some files required by BCUninstaller are missing or cannot be loaded..
+        /// </summary>
+        internal static string StartupVerification_Message {
+            get {
+                return ResourceManager.GetString("StartupVerification_Message", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to BCUninstaller cannot start.
+        /// </summary>
+        internal static string StartupVerification_Title {
+            get {
+                return ResourceManager.GetString("StartupVerification_Title", resourceCulture);
+            }
+        }
     }
 }

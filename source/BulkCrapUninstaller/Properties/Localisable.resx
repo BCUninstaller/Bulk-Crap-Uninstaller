@@ -811,4 +811,14 @@ You can try disabling collision detection in the settings, but it is not recomme
   <data name="IntegrityColumn_Good" xml:space="preserve">
     <value>Good</value>
   </data>
+  <data name="StartupVerification_Title" xml:space="preserve">
+    <value>BCUninstaller cannot start</value>
+  </data>
+  <data name="StartupVerification_Message" xml:space="preserve">
+    <value>Some files required by BCUninstaller are missing or cannot be loaded:
+
+{0}
+
+This is usually caused by antivirus software removing or blocking files from the installation folder. Restore the missing files or reinstall BCUninstaller, then try again.</value>
+  </data>
 </root>
