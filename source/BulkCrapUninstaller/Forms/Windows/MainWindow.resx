@@ -1375,6 +1375,12 @@
   <data name="exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Text" xml:space="preserve">
     <value>Create PowerShell remove script for Store Apps...</value>
   </data>
+  <data name="printListToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>331, 22</value>
+  </data>
+  <data name="printListToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Print list...</value>
+  </data>
   <data name="toolStripSeparator10.Size" type="System.Drawing.Size, System.Drawing">
     <value>328, 6</value>
   </data>
@@ -2730,6 +2736,12 @@
     <value>exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;printListToolStripMenuItem.Name" xml:space="preserve">
+    <value>printListToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;printListToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripSeparator10.Name" xml:space="preserve">
