@@ -326,9 +326,18 @@ namespace UninstallTools.Factory
 
             var uninstallString = GetUninstallString(uninstallerKey);
 
-            return string.IsNullOrEmpty(uninstallString)
-                ? UninstallerType.Unknown
-                : UninstallerTypeAdder.GetUninstallerType(uninstallString);
+            if (!string.IsNullOrEmpty(uninstallString))
+            {
+                var uninstallerType = UninstallerTypeAdder.GetUninstallerType(uninstallString);
+                if (uninstallerType != UninstallerType.Unknown)
+                    return uninstallerType;
+            }
+
+            if (SquirrelTools.IsSquirrelUninstallerCommand(GetQuietUninstallString(uninstallerKey)) ||
+                SquirrelTools.FindSquirrelRoot(uninstallerKey.GetStringSafe(RegistryNameInstallLocation)) != null)
+                return UninstallerType.Squirrel;
+
+            return UninstallerType.Unknown;
         }
 
         /// <summary>

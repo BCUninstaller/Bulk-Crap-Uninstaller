@@ -327,6 +327,7 @@ namespace UninstallTools.Uninstaller
                 case UninstallerType.Nsis:
                 case UninstallerType.StoreApp:
                 case UninstallerType.SimpleDelete:
+                case UninstallerType.Squirrel:
                     break;
 
                 default:

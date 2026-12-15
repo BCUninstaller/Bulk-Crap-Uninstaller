@@ -160,6 +160,7 @@ namespace UninstallTools.Uninstaller
                 case UninstallerType.WindowsUpdate:
                 case UninstallerType.StoreApp:
                 case UninstallerType.Oculus:
+                case UninstallerType.Squirrel:
                     return true;
 
                 default:
