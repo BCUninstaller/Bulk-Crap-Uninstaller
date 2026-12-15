@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using UninstallTools.Factory;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
@@ -16,6 +17,20 @@ namespace UninstallTools.Junk.Finders.Drive
     {
         public override IEnumerable<IJunkResult> FindJunk(ApplicationUninstallerEntry target)
         {
+            if (target.UninstallerKind == UninstallerType.Squirrel)
+            {
+                var squirrelRoot = SquirrelTools.FindSquirrelRootForJunk(target);
+                if (string.IsNullOrEmpty(squirrelRoot))
+                    yield break;
+
+                var squirrelJunk = new FileSystemJunk(new DirectoryInfo(squirrelRoot), target, this);
+                squirrelJunk.Confidence.Add(ConfidenceRecords.ExplicitConnection);
+                if (CheckIfDirIsStillUsed(squirrelRoot, GetOtherInstallLocations(target)))
+                    squirrelJunk.Confidence.Add(ConfidenceRecords.DirectoryStillUsed);
+                yield return squirrelJunk;
+                yield break;
+            }
+
             if (!File.Exists(target.UninstallerFullFilename))
                 yield break;
 

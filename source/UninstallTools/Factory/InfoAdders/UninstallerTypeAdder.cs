@@ -29,11 +29,20 @@ namespace UninstallTools.Factory.InfoAdders
             if (!string.IsNullOrEmpty(uninstallString))
             {
                 target.UninstallerKind = GetUninstallerType(uninstallString);
+
+                if (target.UninstallerKind == UninstallerType.Unknown &&
+                    (SquirrelTools.IsSquirrelUninstallerCommand(target.QuietUninstallString) ||
+                     SquirrelTools.FindSquirrelRoot(target.InstallLocation) != null))
+                {
+                    target.UninstallerKind = UninstallerType.Squirrel;
+                }
             }
             else if (!string.IsNullOrEmpty(target.InstallLocation))
             {
-                // We don't have a valid uninstaller, so tell simple delete adder to do its job and make our own
-                target.UninstallerKind = UninstallerType.SimpleDelete;
+                // Squirrel apps may only expose an install location
+                target.UninstallerKind = SquirrelTools.FindSquirrelRoot(target.InstallLocation) != null
+                    ? UninstallerType.Squirrel
+                    : UninstallerType.SimpleDelete; // We don't have a valid uninstaller, so tell simple delete adder to do its job and make our own
             }
         }
 
@@ -54,6 +63,10 @@ namespace UninstallTools.Factory.InfoAdders
 
         public static UninstallerType GetUninstallerType(string uninstallString)
         {
+            // Detect Squirrel / Electron auto-updater apps (%LocalAppData%\<Vendor>\<App>\Update.exe --uninstall)
+            if (SquirrelTools.IsSquirrelUninstallerCommand(uninstallString))
+                return UninstallerType.Squirrel;
+
             // Detect MSI / Windows installer based on the uninstall string
             // e.g. "C:\ProgramData\Package Cache\{33d1fd90-4274-48a1-9bc1-97e33d9c2d6f}\vcredist_x86.exe"  /uninstall
             if (ApplicationEntryTools.PathPointsToMsiExec(uninstallString) || uninstallString.ContainsAll(
