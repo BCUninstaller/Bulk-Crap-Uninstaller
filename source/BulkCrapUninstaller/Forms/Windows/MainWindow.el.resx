@@ -285,4 +285,247 @@
   <data name="sourceLocationOpenInExplorerContextMenuStripItem.Text" xml:space="preserve">
     <value>&amp;Τοποθεσία πηγής</value>
   </data>
+  <data name="fileToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Αρχείο</value>
+  </data>
+  <data name="viewToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Προβολή</value>
+  </data>
+  <data name="filteringToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Γρήγορα φίλτρα</value>
+  </data>
+  <data name="basicOperationsToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Βασικές ενέργειες</value>
+  </data>
+  <data name="advancedOperationsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Π&amp;ροηγμένες ενέργειες</value>
+  </data>
+  <data name="toolsToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Εργαλεία</value>
+  </data>
+  <data name="helpToolStripMenuItem.Text" xml:space="preserve">
+    <value>Βοή&amp;θεια</value>
+  </data>
+  <data name="debugToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα παραθύρου απο&amp;σφαλμάτωσης</value>
+  </data>
+  <data name="reloadUninstallersToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Ανανέωση λίστας εφαρμογών</value>
+  </data>
+  <data name="loadUninstallerListToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ά&amp;νοιγμα λίστας απεγκατάστασης...</value>
+  </data>
+  <data name="exportSelectedToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Εξαγωγή δεδομένων επιλεγμένων εφαρμογών...</value>
+  </data>
+  <data name="exportToABatchUninstallScriptToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εξαγωγή σε αρχείο δέσμης ενεργειών απεγκατάστασης...</value>
+  </data>
+  <data name="exportStoreAppsToPowerShellRemoveScriptToolStripMenuItem.Text" xml:space="preserve">
+    <value>Δημιουργία δέσμης ενεργειών PowerShell για κατάργηση εφαρμογών Store...</value>
+  </data>
+  <data name="exitToolStripMenuItem.Text" xml:space="preserve">
+    <value>Έ&amp;ξοδος</value>
+  </data>
+  <data name="showColorLegendToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση υπομνήματος χρωμάτων</value>
+  </data>
+  <data name="displayToolbarToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση &amp;γραμμής εργαλείων</value>
+  </data>
+  <data name="showTreemapToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση &amp;δενδροχάρτη</value>
+  </data>
+  <data name="displaySettingsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση πλευρικής &amp;στήλης ρυθμίσεων</value>
+  </data>
+  <data name="displayStatusbarToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση γραμμής &amp;κατάστασης</value>
+  </data>
+  <data name="useSystemThemeToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Χρήση θέματος συστήματος</value>
+  </data>
+  <data name="autosizeAllColumnsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Αυτόματη προσαρμογή πλάτους όλων των στηλών</value>
+  </data>
+  <data name="advancedApplicationsToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Προεπιλεγμένα φίλτρα</value>
+  </data>
+  <data name="basicApplicationsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Μόνο &amp;βασικές εφαρμογές</value>
+  </data>
+  <data name="systemComponentsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Μόνο στοιχεία συστήματος</value>
+  </data>
+  <data name="everythingToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ό&amp;λα</value>
+  </data>
+  <data name="automaticallyStartedToolStripMenuItem.Text" xml:space="preserve">
+    <value>Μόνο εφαρμογές που εκκινούν αυτόματα</value>
+  </data>
+  <data name="onlyWebBrowsersToolStripMenuItem.Text" xml:space="preserve">
+    <value>Μόνο προγράμματα περιήγησης</value>
+  </data>
+  <data name="viewTweaksToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση βοηθητικών ρυθμίσεων</value>
+  </data>
+  <data name="viewUnregisteredToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση μη καταχωρισμένων εφαρμογών</value>
+  </data>
+  <data name="viewUpdatesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση ενημερώσεων</value>
+  </data>
+  <data name="viewInvalidToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση μη έγκυρων καταχωρίσεων</value>
+  </data>
+  <data name="viewWindowsFeaturesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση δυνατοτήτων των Windows</value>
+  </data>
+  <data name="viewWindowsStoreAppsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση εφαρμογών του Microsoft Store</value>
+  </data>
+  <data name="searchToolStripMenuItem.Text" xml:space="preserve">
+    <value>Αναζήτηση...</value>
+  </data>
+  <data name="uninstallToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Απεγκατάσταση</value>
+  </data>
+  <data name="quietUninstallToolStripMenuItem.Text" xml:space="preserve">
+    <value>Σιωπηρή απεγκατάσταση</value>
+  </data>
+  <data name="modifyToolStripMenuItem.Text" xml:space="preserve">
+    <value>Τροποποίηση</value>
+  </data>
+  <data name="toolStripMenuItem8.Text" xml:space="preserve">
+    <value>Αντιγραφή στο &amp;πρόχειρο...</value>
+  </data>
+  <data name="toolStripMenuItem1.Text" xml:space="preserve">
+    <value>Άνοιγμα στην &amp;Εξερεύνηση αρχείων...</value>
+  </data>
+  <data name="toolStripMenuItem14.Text" xml:space="preserve">
+    <value>Άνοιγμα &amp;ιστοσελίδας</value>
+  </data>
+  <data name="onlineSearchToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ανα&amp;ζήτηση στο διαδίκτυο</value>
+  </data>
+  <data name="rateToolStripMenuItem1.Text" xml:space="preserve">
+    <value>Αξιολόγηση...</value>
+  </data>
+  <data name="propertiesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εμφάνιση ιδιοτή&amp;των</value>
+  </data>
+  <data name="advancedClipCopyToolStripMenuItem.Text" xml:space="preserve">
+    <value>Για προχωρημένους...</value>
+  </data>
+  <data name="copyFullInformationToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Πλήρεις πληροφορίες</value>
+  </data>
+  <data name="toolStripMenuItem10.Text" xml:space="preserve">
+    <value>Όνομα προγράμματος</value>
+  </data>
+  <data name="toolStripMenuItem11.Text" xml:space="preserve">
+    <value>Κωδικός προϊόντος / GUID</value>
+  </data>
+  <data name="toolStripMenuItem12.Text" xml:space="preserve">
+    <value>Πλήρης διαδρομή μητρώου</value>
+  </data>
+  <data name="toolStripMenuItem13.Text" xml:space="preserve">
+    <value>Εντολή απεγκατάστασης</value>
+  </data>
+  <data name="toolStripMenuItem5.Text" xml:space="preserve">
+    <value>&amp;Θέση εγκατάστασης</value>
+  </data>
+  <data name="toolStripMenuItem6.Text" xml:space="preserve">
+    <value>Θέση προ&amp;γράμματος απεγκατάστασης</value>
+  </data>
+  <data name="toolStripMenuItem7.Text" xml:space="preserve">
+    <value>Θέση &amp;προέλευσης</value>
+  </data>
+  <data name="manualUninstallToolStripMenuItem.Text" xml:space="preserve">
+    <value>Απεγκατάσταση &amp;χειροκίνητα</value>
+  </data>
+  <data name="msiUninstalltoolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Απεγκατάσταση μέσω MsiExec</value>
+  </data>
+  <data name="renameToolStripMenuItem.Text" xml:space="preserve">
+    <value>Μετο&amp;νομασία...</value>
+  </data>
+  <data name="disableAutostartToolStripMenuItem.Text" xml:space="preserve">
+    <value>Απενεργοποίηση αυτόματης εκκίνησης</value>
+  </data>
+  <data name="deleteToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Διαγραφή κλειδιού μητρώου</value>
+  </data>
+  <data name="createBackupToolStripMenuItem.Text" xml:space="preserve">
+    <value>Δημιουργία αντι&amp;γράφου ασφαλείας...</value>
+  </data>
+  <data name="openKeyInRegeditToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα κλειδιού στο &amp;Regedit</value>
+  </data>
+  <data name="takeOwnershipToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ανάληψη κυριότητας</value>
+  </data>
+  <data name="toolStripMenuItem2.Text" xml:space="preserve">
+    <value>&amp;Εγκατάσταση ή ρύθμιση (/I)</value>
+  </data>
+  <data name="toolStripMenuItem3.Text" xml:space="preserve">
+    <value>&amp;Απεγκατάσταση (/X)</value>
+  </data>
+  <data name="toolStripMenuItem4.Text" xml:space="preserve">
+    <value>Α&amp;θόρυβη απεγκατάσταση (/X /qb)</value>
+  </data>
+  <data name="openStartupManagerToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα διαχείρισης εκκίνησης</value>
+  </data>
+  <data name="cleanUpProgramFilesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ε&amp;κκαθάριση φακέλων «Αρχεία προγραμμάτων»...</value>
+  </data>
+  <data name="targetMenuItem.Text" xml:space="preserve">
+    <value>Απεγκατάσταση βάσει παραθύρου, φακέλου ή αρχείου...</value>
+  </data>
+  <data name="uninstallFromDirectoryToolStripMenuItem.Text" xml:space="preserve">
+    <value>Απεγκατάσταση από φάκελο...</value>
+  </data>
+  <data name="troubleshootUninstallProblemsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Αντιμετώπιση προβλημάτων απεγκατάστασης...</value>
+  </data>
+  <data name="startDiskCleanupToolStripMenuItem.Text" xml:space="preserve">
+    <value>Έναρξη εκκαθάρισης δίσκου</value>
+  </data>
+  <data name="tryToInstallNETV35ToolStripMenuItem.Text" xml:space="preserve">
+    <value>Εγκατάσταση του .NET 3.5 (προσθήκη δυνατότητας)</value>
+  </data>
+  <data name="createRestorePointToolStripMenuItem.Text" xml:space="preserve">
+    <value>Δημιουργία νέου σημείου επαναφοράς</value>
+  </data>
+  <data name="openProgramsAndFeaturesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα «&amp;Προγράμματα και δυνατότητες»</value>
+  </data>
+  <data name="openSystemRestoreToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα «Επαναφορά συστήματος»</value>
+  </data>
+  <data name="settingsToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Ρυθμίσεις</value>
+  </data>
+  <data name="openHelpToolStripMenuItem.Text" xml:space="preserve">
+    <value>Άνοιγμα &amp;βοήθειας</value>
+  </data>
+  <data name="startSetupWizardToolStripMenuItem.Text" xml:space="preserve">
+    <value>Έναρξη οδηγού ρύθμισης</value>
+  </data>
+  <data name="checkForUpdatesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="submitFeedbackToolStripMenuItem.Text" xml:space="preserve">
+    <value>Αποστολή σχολίων...</value>
+  </data>
+  <data name="resetSettingsToolStripMenuItem.Text" xml:space="preserve">
+    <value>Επαναφορά ρυθμίσεων</value>
+  </data>
+  <data name="uninstallBCUninstallToolstripMenuItem.Text" xml:space="preserve">
+    <value>Απεγκατάσταση του BCUninstaller</value>
+  </data>
+  <data name="aboutToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Σχετικά</value>
+  </data>
 </root>
