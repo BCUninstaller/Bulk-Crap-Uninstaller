@@ -1,4 +1,4 @@
-## How to file a bug report
+## How to file bug report(s)
 Create a new issue with as much description of the problem as possible. Include steps needed for reproduction if the bug is not obvious.
 It's also possible to submit bug reports anonymously to my [feedback form](http://klocmansoftware.weebly.com/feedback--contact.html).
 
