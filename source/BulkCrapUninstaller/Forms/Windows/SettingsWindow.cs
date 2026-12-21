@@ -38,6 +38,9 @@ namespace BulkCrapUninstaller.Forms
 
             Icon = Resources.Icon_Logo;
 
+            // Keep the settings dialog consistent with the main Windows 11 dark interface.
+            Windows11Theme.Apply(this);
+
             _settings.BindControl(checkBoxLoud, x => x.MessagesAskRemoveLoudItems, this);
             _settings.BindControl(checkBoxShowAllBadJunk, x => x.MessagesShowAllBadJunk, this);
             _settings.BindControl(checkBoxNeverFeedback, x => x.MiscFeedbackNagNeverShow, this);
