@@ -91,6 +91,9 @@ namespace BulkCrapUninstaller.Forms
                     tabs.BackColor = Window;
                 }
 
+                if (control is ToolStrip toolStrip)
+                    StyleToolStrip(toolStrip);
+
                 if (control.ContextMenuStrip != null)
                     StyleToolStrip(control.ContextMenuStrip);
 
@@ -125,6 +128,22 @@ namespace BulkCrapUninstaller.Forms
             strip.ForeColor = Text;
             strip.RenderMode = ToolStripRenderMode.Professional;
             strip.Renderer = new DarkToolStripRenderer();
+            foreach (ToolStripItem item in strip.Items)
+            {
+                item.ForeColor = Text;
+                if (item is ToolStripDropDownItem dropDown)
+                    StyleDropDownItems(dropDown.DropDownItems);
+            }
+        }
+
+        private static void StyleDropDownItems(ToolStripItemCollection items)
+        {
+            foreach (ToolStripItem item in items)
+            {
+                item.ForeColor = Text;
+                if (item is ToolStripDropDownItem dropDown)
+                    StyleDropDownItems(dropDown.DropDownItems);
+            }
         }
 
         private sealed class DarkToolStripRenderer : ToolStripProfessionalRenderer
