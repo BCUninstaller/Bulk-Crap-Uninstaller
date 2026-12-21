@@ -212,6 +212,9 @@ namespace BulkCrapUninstaller.Forms
             _setMan.Selected.Subscribe((x, y) => splitContainerListAndMap.Panel2Collapsed = !y.NewValue, settings => settings.ShowTreeMap, this);
 
             uninstallerObjectListView.ContextMenuStrip = uninstallListContextMenuStrip;
+
+            // Apply the Windows 11-inspired dark palette after all controls and renderers are configured.
+            Windows11Theme.Apply(this);
         }
 
         protected override void OnDpiChanged(DpiChangedEventArgs e)
