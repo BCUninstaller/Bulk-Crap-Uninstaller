@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ButtonAdd" xml:space="preserve">
+    <value>Добавяне</value>
+  </data>
+  <data name="ButtonCancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="ButtonClear" xml:space="preserve">
+    <value>Изчистване</value>
+  </data>
+  <data name="ButtonClose" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="ButtonContinue" xml:space="preserve">
+    <value>Продължаване</value>
+  </data>
+  <data name="ButtonCopy" xml:space="preserve">
+    <value>Копиране</value>
+  </data>
+  <data name="ButtonCreate" xml:space="preserve">
+    <value>Създаване</value>
+  </data>
+  <data name="ButtonDontCreate" xml:space="preserve">
+    <value>Без създаване</value>
+  </data>
+  <data name="ButtonKeep" xml:space="preserve">
+    <value>Запазване</value>
+  </data>
+  <data name="ButtonNo" xml:space="preserve">
+    <value>Не</value>
+  </data>
+  <data name="ButtonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ButtonOverwrite" xml:space="preserve">
+    <value>Презаписване</value>
+  </data>
+  <data name="ButtonRate" xml:space="preserve">
+    <value>Оценяване</value>
+  </data>
+  <data name="ButtonRemove" xml:space="preserve">
+    <value>Премахване</value>
+  </data>
+  <data name="ButtonReset" xml:space="preserve">
+    <value>Нулиране</value>
+  </data>
+  <data name="ButtonSkip" xml:space="preserve">
+    <value>Пропускане</value>
+    <comment>Used as "Skip waiting for process"</comment>
+  </data>
+  <data name="ButtonStop" xml:space="preserve">
+    <value>Спиране</value>
+  </data>
+  <data name="ButtonSubmit" xml:space="preserve">
+    <value>Изпращане</value>
+  </data>
+  <data name="ButtonTerminate" xml:space="preserve">
+    <value>Прекратяване</value>
+    <comment>Used as "Terminate process"</comment>
+  </data>
+  <data name="ButtonUninstall" xml:space="preserve">
+    <value>Деинсталиране</value>
+  </data>
+  <data name="ButtonUseLoud" xml:space="preserve">
+    <value>Интерактивен режим</value>
+  </data>
+  <data name="ButtonYes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="ButtonDetails" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+</root>

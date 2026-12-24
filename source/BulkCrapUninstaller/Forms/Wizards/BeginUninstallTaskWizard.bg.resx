@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="labelProgress.Text" xml:space="preserve">
+    <value>1 / 6</value>
+  </data>
+  <data name="buttonExit.Text" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="buttonPrev.Text" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="buttonNext.Text" xml:space="preserve">
+    <value>Продължаване</value>
+  </data>
+  <data name="p1Heading.Text" xml:space="preserve">
+    <value>Свързани приложения, които може да искате да деинсталирате</value>
+  </data>
+  <data name="tabPage1.Text" xml:space="preserve">
+    <value>Свързани</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Потвърдете, че всичко по-долу може да се деинсталира безопасно</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Потвърждение</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Може да се наложи някои приложения да бъдат затворени преди деинсталиране</value>
+  </data>
+  <data name="tabPage3.Text" xml:space="preserve">
+    <value>Работещи приложения</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Промяна на настройките за деинсталиране</value>
+  </data>
+  <data name="tabPage4.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="labelOther.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>Други</value>
+  </data>
+  <data name="labelConcurrentEnabled.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>Паралелното деинсталиране е включено</value>
+  </data>
+  <data name="labelWillBeSilent.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label15.Text" xml:space="preserve">
+    <value>Деинсталирането ще бъде тихо</value>
+  </data>
+  <data name="labelRestorePointCreated.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>Създаване на нова точка за възстановяване</value>
+  </data>
+  <data name="labelFilesStillUsed.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>Файлове все още се използват от работещи процеси</value>
+  </data>
+  <data name="labelTotalSize.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Приблизителен общ размер</value>
+  </data>
+  <data name="labelApps.Text" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>Приложения за деинсталиране</value>
+  </data>
+  <data name="button2.Text" xml:space="preserve">
+    <value>НАЧАЛО НА ДЕИНСТАЛИРАНЕТО</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Проверете дали следната информация е вярна, преди да започнете деинсталирането. Това е последната възможност!</value>
+  </data>
+  <data name="tabPage5.Text" xml:space="preserve">
+    <value>Завършване</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Нова задача за деинсталиране</value>
+  </data>
+</root>

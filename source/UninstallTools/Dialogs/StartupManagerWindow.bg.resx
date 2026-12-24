@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="comboBoxFilter.Items" xml:space="preserve">
+    <value>Показване на всичко</value>
+  </data>
+  <data name="comboBoxFilter.Items1" xml:space="preserve">
+    <value>Показване на записи за автоматично стартиране</value>
+  </data>
+  <data name="comboBoxFilter.Items2" xml:space="preserve">
+    <value>Показване на задачи</value>
+  </data>
+  <data name="comboBoxFilter.Items3" xml:space="preserve">
+    <value>Показване на разширения на браузъри</value>
+  </data>
+  <data name="comboBoxFilter.Items4" xml:space="preserve">
+    <value>Показване на услуги</value>
+  </data>
+  <data name="buttonRefresh.Text" xml:space="preserve">
+    <value>Обновяване</value>
+  </data>
+  <data name="buttonCancel.Text" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="buttonExport.Text" xml:space="preserve">
+    <value>Експортиране...</value>
+  </data>
+  <data name="columnHeader1.Text" xml:space="preserve">
+    <value>Име на програмата</value>
+  </data>
+  <data name="columnHeader5.Text" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="columnHeader2.Text" xml:space="preserve">
+    <value>Издател</value>
+  </data>
+  <data name="columnHeader3.Text" xml:space="preserve">
+    <value>Местоположение</value>
+  </data>
+  <data name="columnHeader4.Text" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="openFileLocationToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Отваряне на папката на изпълнимия файл</value>
+  </data>
+  <data name="openLinkLocationToolStripMenuItem.Text" xml:space="preserve">
+    <value>Отваряне на папката на прекия път</value>
+  </data>
+  <data name="runCommandToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Изпълнение на командата</value>
+  </data>
+  <data name="copyToClipboardToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Копиране в клипборда</value>
+  </data>
+  <data name="createBackupToolStripMenuItem.Text" xml:space="preserve">
+    <value>Създаване на &amp;резервно копие...</value>
+  </data>
+  <data name="moveToRegistryToolStripMenuItem.Text" xml:space="preserve">
+    <value>Преместване в регистъра</value>
+  </data>
+  <data name="runForAllUsersToolStripMenuItem.Text" xml:space="preserve">
+    <value>Стартиране за всички потребители</value>
+  </data>
+  <data name="enableToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Включено</value>
+  </data>
+  <data name="deleteToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Изтриване</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Списък с команди, които могат да се изпълнят автоматично, без намеса на потребителя</value>
+  </data>
+  <data name="exportDialog.Filter" xml:space="preserve">
+    <value>Текстови файлове|*.txt</value>
+  </data>
+  <data name="exportDialog.Title" xml:space="preserve">
+    <value>Експортиране на записите за автоматично стартиране...</value>
+  </data>
+  <data name="folderBrowserDialog.Description" xml:space="preserve">
+    <value>Изберете празна папка за резервното копие.</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Диспечер за автоматично стартиране</value>
+  </data>
+</root>

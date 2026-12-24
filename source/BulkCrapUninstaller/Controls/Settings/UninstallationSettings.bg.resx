@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="checkBoxManualNoCollisionProtection.Text" xml:space="preserve">
+    <value>Без предотвратяване на конфликти при
+ръчно стартиране на деинсталатори</value>
+  </data>
+  <data name="checkBoxConcurrentOneLoud.Text" xml:space="preserve">
+    <value>Само един интерактивен деинсталатор наведнъж</value>
+  </data>
+  <data name="checkBoxConcurrent.Text" xml:space="preserve">
+    <value>Автоматично паралелно стартиране (ако е възможно)</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Максимален брой работещи деинсталатори:</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Паралелно деинсталиране</value>
+  </data>
+  <data name="checkBoxShutdown.Text" xml:space="preserve">
+    <value>Предотвратяване на изключване/рестартиране</value>
+  </data>
+  <data name="checkBoxRestorePoint.Text" xml:space="preserve">
+    <value>Създаване на точка за възстановяване преди деинсталиране</value>
+  </data>
+  <data name="checkBoxRestorePoint.ToolTip" xml:space="preserve">
+    <value>Можете да създадете точка за възстановяване на системата, за да запазите системния регистър, някои настройки и файлове.
+Препоръчва се да създадете точка за възстановяване преди премахване на драйвери и важни системни приложения.
+
+Ако настройката е неактивна, точките за възстановяване са изключени или недостъпни. В такъв случай няма да бъде създадена точка!</value>
+  </data>
+  <data name="checkBoxBatchSortQuiet.Text" xml:space="preserve">
+    <value>Интелигентно подреждане на деинсталаторите</value>
+  </data>
+  <data name="checkBoxDiisableProtection.Text" xml:space="preserve">
+    <value>Изключване на защитата</value>
+  </data>
+  <data name="checkBoxSimulate.Text" xml:space="preserve">
+    <value>Симулиране на деинсталирането</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Общи настройки</value>
+  </data>
+  <data name="checkBoxAutoKillQuiet.Text" xml:space="preserve">
+    <value>Автоматично прекратяване на блокирали тихи деинсталатори</value>
+  </data>
+  <data name="checkBoxRetryQuiet.Text" xml:space="preserve">
+    <value>Еднократен повторен опит при неуспешно тихо деинсталиране</value>
+  </data>
+  <data name="checkBoxGenerate.Text" xml:space="preserve">
+    <value>Създаване на липсващи тихи деинсталатори при възможност</value>
+  </data>
+  <data name="checkBoxGenerateStuck.Text" xml:space="preserve">
+    <value>Автоматично прекратяване при блокиране в очакване на потребителя</value>
+  </data>
+  <data name="checkBoxAutoDaemon.Text" xml:space="preserve">
+    <value>Наблюдение на „тихите“ деинсталатори за прозорци или блокиране
+и автоматизирането им (стартиране на фоновия модул)</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Тихо деинсталиране</value>
+  </data>
+</root>

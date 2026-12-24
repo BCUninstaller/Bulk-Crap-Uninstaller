@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="labelProgress.Text" xml:space="preserve">
+    <value>1 / 6</value>
+  </data>
+  <data name="buttonExit.Text" xml:space="preserve">
+    <value>Изход от съветника</value>
+  </data>
+  <data name="buttonPrev.Text" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="buttonNext.Text" xml:space="preserve">
+    <value>Продължаване</value>
+  </data>
+  <data name="buttonMore.Text" xml:space="preserve">
+    <value>Още настройки</value>
+  </data>
+  <data name="buttonHelp.Text" xml:space="preserve">
+    <value>Преглед на помощта</value>
+  </data>
+  <data name="buttonFinish.Text" xml:space="preserve">
+    <value>Завършване на настройката</value>
+  </data>
+  <data name="p5finishContact.Text" xml:space="preserve">
+    <value>Вече можете да използвате BCUninstaller. Ако имате въпроси или искате да предложите нова функция, посетете връзката по-долу.</value>
+  </data>
+  <data name="p5LinkContact.Text" xml:space="preserve">
+    <value>Отваряне на формуляра за контакт</value>
+  </data>
+  <data name="p5finishHomepage.Text" xml:space="preserve">
+    <value>На началната страница можете да видите подробните списъци с промени и други мои програми.</value>
+  </data>
+  <data name="p5LinkHomepage.Text" xml:space="preserve">
+    <value>Отваряне на началната страница</value>
+  </data>
+  <data name="p5finishTitle.Text" xml:space="preserve">
+    <value>Настройката е завършена</value>
+  </data>
+  <data name="p4netTitle.Text" xml:space="preserve">
+    <value>Достъп до мрежата</value>
+  </data>
+  <data name="p4netDesc.Text" xml:space="preserve">
+    <value>BCUninstaller може да се опита да се свърже с интернет по следните причини:</value>
+  </data>
+  <data name="p4netDesc1.Text" xml:space="preserve">
+    <value>● Проверка за актуализации на програмата.</value>
+  </data>
+  <data name="p4netDesc2.Text" xml:space="preserve">
+    <value>● Изпращане на доклади за грешки.</value>
+  </data>
+  <data name="p4netDesc3.Text" xml:space="preserve">
+    <value>● Изпращане на анонимна статистика за употребата.</value>
+  </data>
+  <data name="p4netDesc4.Text" xml:space="preserve">
+    <value>● Получаване и изпращане на оценки на приложенията.</value>
+  </data>
+  <data name="p4netErrors.Text" xml:space="preserve">
+    <value>При всяка грешка ще бъдете попитани дали искате да я изпратите. Можете да проверите данните в докладите за грешки и употреба, като разгледате съответните XML файлове в папката на BCUninstaller. Изпратените данни не се предоставят на трети страни.</value>
+  </data>
+  <data name="checkBoxUpdateSearch.Text" xml:space="preserve">
+    <value>Автоматична проверка за актуализации при стартиране на приложението</value>
+  </data>
+  <data name="p4netUpdateAdd.Text" xml:space="preserve">
+    <value>Можете ръчно да проверите за актуализации от главното меню.</value>
+  </data>
+  <data name="checkBoxSendStats.Text" xml:space="preserve">
+    <value>Автоматично изпращане на анонимна статистика за употребата</value>
+  </data>
+  <data name="p4netUsageAdd.Text" xml:space="preserve">
+    <value>Изпращането на тази статистика ще помогне за подобряване на BCUninstaller.</value>
+  </data>
+  <data name="checkBoxRatings.Text" xml:space="preserve">
+    <value>Включване на потребителските оценки</value>
+  </data>
+  <data name="pCorTitle.Text" xml:space="preserve">
+    <value>Повредени деинсталатори</value>
+  </data>
+  <data name="pCorDesc.Text" xml:space="preserve">
+    <value>С времето може да се окаже, че някои приложения отказват да се деинсталират или просто изчезват от повечето програми за деинсталиране.</value>
+  </data>
+  <data name="pCorViewInvalidTitle.Text" xml:space="preserve">
+    <value>Повредени или липсващи деинсталатори</value>
+  </data>
+  <data name="pCorViewInvalid.Text" xml:space="preserve">
+    <value>В някои случаи деинсталаторите могат да се повредят и деинсталирането става невъзможно. BCUninstaller може лесно да премахне тези записи чрез „Ръчно деинсталиране“.</value>
+  </data>
+  <data name="checkBoxInvalidTest.Text" xml:space="preserve">
+    <value>Открояване на невалидни деинсталатори</value>
+  </data>
+  <data name="pCorViewinvalidComment.Text" xml:space="preserve">
+    <value>Невалидните деинсталатори са обозначени в сиво.</value>
+  </data>
+  <data name="pCorOrphansTitle.Text" xml:space="preserve">
+    <value>Нерегистрирани приложения</value>
+  </data>
+  <data name="pCorOrphansMessage.Text" xml:space="preserve">
+    <value>Понякога цели приложения могат да останат на диска дори след деинсталиране. Това може да се случи и ако бъде премахнат само деинсталаторът.</value>
+  </data>
+  <data name="checkBoxOrphans.Text" xml:space="preserve">
+    <value>Показване на нерегистрираните приложения в списъка</value>
+  </data>
+  <data name="pCorOrphansComment.Text" xml:space="preserve">
+    <value>Нерегистрираните приложения са обозначени в червено.
+Ако оригиналният деинсталатор не бъде открит, ще трябва да използвате „Ръчно деинсталиране“, за да ги премахнете.</value>
+  </data>
+  <data name="p3advTitle.Text" xml:space="preserve">
+    <value>Напреднали потребители</value>
+  </data>
+  <data name="p3advDesc.Text" xml:space="preserve">
+    <value>Въпреки че BCUninstaller може да се използва като обикновен инструмент за деинсталиране, повечето му функции са предназначени за напреднали потребители. Действайте внимателно!</value>
+  </data>
+  <data name="p3advSyscompTitle.Text" xml:space="preserve">
+    <value>Системни компоненти</value>
+  </data>
+  <data name="p3advSyscomp.Text" xml:space="preserve">
+    <value>Приложенията, отбелязани като „системни компоненти“, са скрити от повечето обикновени програми за деинсталиране. Тази отметка НЕ означава, че приложението е част от операционната система.</value>
+  </data>
+  <data name="checkBoxListSysComp.Text" xml:space="preserve">
+    <value>Показване на деинсталатори, обозначени като „системни компоненти“</value>
+  </data>
+  <data name="p3advProtectTitle.Text" xml:space="preserve">
+    <value>Защитени деинсталатори</value>
+  </data>
+  <data name="p3advProtect.Text" xml:space="preserve">
+    <value>Защитените елементи са обозначени с „NoRemove“, което означава, че издателят не желае да ги премахвате. Този маркер често се използва от големи софтуерни пакети, за да възпрепятства деинсталирането на отделните им части.</value>
+  </data>
+  <data name="checkBoxListProtected.Text" xml:space="preserve">
+    <value>Показване на деинсталатори, обозначени като „защитени“</value>
+  </data>
+  <data name="checkBoxDiisableProtection.Text" xml:space="preserve">
+    <value>Изключване на защитата на деинсталатори, обозначени като „защитени“</value>
+  </data>
+  <data name="p3advProtectAdd.Text" xml:space="preserve">
+    <value>Това ще ви позволи да деинсталирате защитени елементи.</value>
+  </data>
+  <data name="p2viewTitle.Text" xml:space="preserve">
+    <value>Изглед на списъка с деинсталатори</value>
+  </data>
+  <data name="p2viewDetail.Text" xml:space="preserve">
+    <value>Всички открити в системата ви деинсталатори са в главния списък. Ето няколко начина да преглеждате данните:</value>
+  </data>
+  <data name="p2viewDetail1.Text" xml:space="preserve">
+    <value>● Използвайте филтри и търсете по ключови думи (във всички колони)</value>
+  </data>
+  <data name="p2viewDetail2.Text" xml:space="preserve">
+    <value>● Сортирайте деинсталаторите по всяка колона. Размествайте колоните свободно.</value>
+  </data>
+  <data name="p2viewDetail3.Text" xml:space="preserve">
+    <value>● Групирайте сходни деинсталатори</value>
+  </data>
+  <data name="checkBoxGroups.Text" xml:space="preserve">
+    <value>Групиране на деинсталаторите</value>
+  </data>
+  <data name="checkBoxCheckboxes.Text" xml:space="preserve">
+    <value>Избиране чрез отметки</value>
+  </data>
+  <data name="p2viewCertsTitle.Text" xml:space="preserve">
+    <value>Подписани деинсталатори</value>
+  </data>
+  <data name="p2viewCerts.Text" xml:space="preserve">
+    <value>Деинсталаторите могат да бъдат подписани със сертификати, издадени от съответните органи. Ако сертификатът премине проверката, софтуерният пакет не е променян и е с установен произход.</value>
+  </data>
+  <data name="checkBoxCertTest.Text" xml:space="preserve">
+    <value>Открояване на подписани деинсталатори</value>
+  </data>
+  <data name="p2viewAdd.Text" xml:space="preserve">
+    <value>Проверените деинсталатори са обозначени в зелено, непроверените – в синьо.
+Внимание: Проверката може да отнеме много време.</value>
+  </data>
+  <data name="p1welcomeHeading.Text" xml:space="preserve">
+    <value>Добре дошли в BCUninstaller!</value>
+  </data>
+  <data name="p1welcomeSubheading.Text" xml:space="preserve">
+    <value>Този съветник ще ви запознае накратко с приложението и ще ви помогне да го настроите.</value>
+  </data>
+  <data name="p1languageHeading.Text" xml:space="preserve">
+    <value>Избран език</value>
+  </data>
+  <data name="p1languageDesc.Text" xml:space="preserve">
+    <value>Можете да зададете конкретен език за BCUninstaller, ако езикът по подразбиране е неправилен. Програмата ще се рестартира, за да приложи новия език.</value>
+  </data>
+  <data name="buttonLanguageApply.Text" xml:space="preserve">
+    <value>Прилагане</value>
+  </data>
+  <data name="p1languageExtradetails.Text" xml:space="preserve">
+    <value>Ако желаете да помогнете с превода на BCUninstaller на вашия език, щракнете върху връзката по-долу, за да се свържете с мен. Всяка помощ е ценна!</value>
+  </data>
+  <data name="p1linkLabelContact.Text" xml:space="preserve">
+    <value>Отваряне на формуляра за контакт</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>ulk crap
+uninstaller</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Добре дошли в BCUninstaller</value>
+  </data>
+</root>

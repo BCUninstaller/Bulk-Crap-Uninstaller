@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="labelName.Text" xml:space="preserve">
+    <value>BCUninstaller (Bulk Crap Uninstaller)</value>
+  </data>
+  <data name="labelVersion.Text" xml:space="preserve">
+    <value>Версия: </value>
+  </data>
+  <data name="labelCopyright.Text" xml:space="preserve">
+    <value>Авторски права</value>
+  </data>
+  <data name="labelCompanyName.Text" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="labelis64.Text" xml:space="preserve">
+    <value>64-битова: </value>
+  </data>
+  <data name="labelPortable.Text" xml:space="preserve">
+    <value>Инсталирана: </value>
+  </data>
+  <data name="labelArchitecture.Text" xml:space="preserve">
+    <value>Архитектура: </value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Версия на програмата</value>
+  </data>
+  <data name="linkLabel6.Text" xml:space="preserve">
+    <value>DotNetZip</value>
+  </data>
+  <data name="linkLabel9.Text" xml:space="preserve">
+    <value>es.exe (CLI за Everything)</value>
+  </data>
+  <data name="linkLabel3.Text" xml:space="preserve">
+    <value>Modern UI Icons</value>
+  </data>
+  <data name="linkLabel1.Text" xml:space="preserve">
+    <value>ObjectListView</value>
+  </data>
+  <data name="linkLabel5.Text" xml:space="preserve">
+    <value>NBug</value>
+  </data>
+  <data name="linkLabel2.Text" xml:space="preserve">
+    <value>PortableSettingsProvider</value>
+  </data>
+  <data name="linkLabel7.Text" xml:space="preserve">
+    <value>Task Scheduler Managed Wrapper</value>
+  </data>
+  <data name="linkLabel8.Text" xml:space="preserve">
+    <value>TestStack.White</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Използвани компоненти</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="linkLabel4.Text" xml:space="preserve">
+    <value>Официален уебсайт</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Информация за разработчика</value>
+  </data>
+  <data name="groupBox4.Text" xml:space="preserve">
+    <value>Преводачи</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>За BCUninstaller (Bulk Crap Uninstaller)</value>
+  </data>
+</root>

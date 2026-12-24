@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="p1welcomeHeading.Text" xml:space="preserve">
+    <value>Благодарим, че използвате BCUninstaller!</value>
+  </data>
+  <data name="p1welcomeSubheading.Text" xml:space="preserve">
+    <value>Ако намирате този безплатен инструмент с отворен код за полезен, отделете минута, за да помогнете! Разкажете на приятели, споделете в социалните мрежи, изпратете отзив – всяка помощ е ценна!</value>
+  </data>
+  <data name="buttonSendFeedback2.Text" xml:space="preserve">
+    <value>Изпращане на отзив</value>
+  </data>
+  <data name="buttonRate.Text" xml:space="preserve">
+    <value>Оценяване (в края на страницата)</value>
+  </data>
+  <data name="buttonTwitter.Text" xml:space="preserve">
+    <value>Споделяне в Twitter</value>
+  </data>
+  <data name="p1FeedbackHeading.Text" xml:space="preserve">
+    <value>Проблеми или липсващи функции?</value>
+  </data>
+  <data name="p1FeedbackDesc.Text" xml:space="preserve">
+    <value>Ако сте имали проблем с BCU или искате да предложите нова функция, използвайте следните връзки:</value>
+  </data>
+  <data name="buttonSubmitGithub.Text" xml:space="preserve">
+    <value>Изпращане в GitHub (необходим е профил)</value>
+  </data>
+  <data name="buttonSendFeedback.Text" xml:space="preserve">
+    <value>Изпращане на отзив</value>
+  </data>
+  <data name="p1HelpHeading.Text" xml:space="preserve">
+    <value>Искате ли да помогнете?</value>
+  </data>
+  <data name="p1HelpDesc.Text" xml:space="preserve">
+    <value>Не е нужно да сте програмист, за да помогнете! Можете да дарите средства за по-бързо разработване или да преведете BCU на родния си език. Всяка помощ е много ценна!</value>
+  </data>
+  <data name="buttonTranslate.Text" xml:space="preserve">
+    <value>Превод на BCU</value>
+  </data>
+  <data name="buttonIssues.Text" xml:space="preserve">
+    <value>Проблеми в GitHub</value>
+  </data>
+  <data name="checkBoxNeverShow.Text" xml:space="preserve">
+    <value>Никога повече не показвай този прозорец</value>
+  </data>
+  <data name="buttonClose.Text" xml:space="preserve">
+    <value>Затваряне</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Изпращане на отзив</value>
+  </data>
+</root>

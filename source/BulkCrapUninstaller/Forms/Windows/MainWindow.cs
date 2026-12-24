@@ -1921,7 +1921,7 @@ namespace BulkCrapUninstaller.Forms
             }
             else
             {
-                title = $"{selectedUninstallers.Count} items";
+                title = string.Format(new ComponentResourceManager(typeof(MainWindow)).GetString("CustomNoteMultipleItems") ?? "{0} items", selectedUninstallers.Count);
                 var firstNote = selectedUninstallers[0].CustomNote ?? string.Empty;
                 if (selectedUninstallers.All(x => (x.CustomNote ?? string.Empty) == firstNote))
                 {

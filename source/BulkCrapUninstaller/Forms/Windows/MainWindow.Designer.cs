@@ -444,7 +444,7 @@ namespace BulkCrapUninstaller.Forms
             // olvColumnCustomNote
             // 
             olvColumnCustomNote.AspectName = "CustomNote";
-            olvColumnCustomNote.Text = "Custom Note";
+            olvColumnCustomNote.Text = resources.GetString("olvColumnCustomNote.Text") ?? "Custom Note";
             olvColumnCustomNote.Width = 150;
             // 
             // treeMap1
@@ -780,7 +780,7 @@ namespace BulkCrapUninstaller.Forms
             // editCustomNoteMenuItem
             // 
             editCustomNoteMenuItem.Name = "editCustomNoteMenuItem";
-            editCustomNoteMenuItem.Text = "Edit note...";
+            editCustomNoteMenuItem.Text = resources.GetString("editCustomNoteMenuItem.Text") ?? "Edit note...";
             editCustomNoteMenuItem.Click += editCustomNoteMenuItem_Click;
             // 
             // toolStripSeparator6

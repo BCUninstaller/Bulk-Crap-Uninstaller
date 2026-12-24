@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_Invalid_number_of_arguments" xml:space="preserve">
+    <value>Невалиден брой аргументи.</value>
+  </data>
+  <data name="Error_UnknownUninstallerType" xml:space="preserve">
+    <value>Неизвестен вид деинсталатор: {0}</value>
+  </data>
+  <data name="Error_InvalidPath" xml:space="preserve">
+    <value>Невалиден път или файлът не съществува: {0}</value>
+  </data>
+  <data name="Error_NotSupported" xml:space="preserve">
+    <value>Автоматизирането на деинсталатори от вид {0} не се поддържа.</value>
+  </data>
+  <data name="Message_Starting" xml:space="preserve">
+    <value>Автоматично деинсталиране на „{0}“</value>
+  </data>
+  <data name="Message_UserCancelled" xml:space="preserve">
+    <value>Потребителят отмени операцията</value>
+  </data>
+  <data name="Message_Success" xml:space="preserve">
+    <value>Автоматизирането е успешно!</value>
+  </data>
+  <data name="Message_UninstallFailed" xml:space="preserve">
+    <value>Автоматичното деинсталиране е неуспешно. Причина: {0}</value>
+  </data>
+  <data name="Message_Automation_SelectingNotBadButton" xml:space="preserve">
+    <value>Избиране на радио бутон, който не е в списъка със забранени: {0}</value>
+  </data>
+  <data name="Message_Automation_SelectingGoodButton" xml:space="preserve">
+    <value>Избиране на познат безопасен радио бутон: {0}</value>
+  </data>
+  <data name="Message_Automation_FoundButtons" xml:space="preserve">
+    <value>Намерени радио бутони: {0}.</value>
+    <comment>{0} is number of buttons</comment>
+  </data>
+  <data name="Message_Automation_ClickingButton" xml:space="preserve">
+    <value>Натискане на бутона „{0}“.</value>
+    <comment>{0} is button name</comment>
+  </data>
+  <data name="Message_Automation_PopupClosed" xml:space="preserve">
+    <value>Изскачащият прозорец е затворен.</value>
+  </data>
+  <data name="Message_Automation_PopupFound" xml:space="preserve">
+    <value>Намерен е изскачащ прозорец – „{0}“.</value>
+  </data>
+  <data name="Message_Automation_PopupRecurringFound" xml:space="preserve">
+    <value>Открит е повтарящ се изскачащ прозорец!</value>
+  </data>
+  <data name="Message_Automation_Failed" xml:space="preserve">
+    <value>Автоматичното деинсталиране е неуспешно.</value>
+  </data>
+  <data name="Message_Automation_WindowClosed" xml:space="preserve">
+    <value>Прозорецът е затворен.</value>
+  </data>
+  <data name="Message_Automation_WindowFound" xml:space="preserve">
+    <value>Намерен е прозорец „{0}“.</value>
+    <comment>"{0}" is window name</comment>
+  </data>
+  <data name="Message_Automation_WindowSearching" xml:space="preserve">
+    <value>Търсене на прозорци...</value>
+  </data>
+  <data name="Message_Automation_AppAttached" xml:space="preserve">
+    <value>Свързване с „{0}“</value>
+    <comment>0 is application name</comment>
+  </data>
+  <data name="Message_Automation_WaitingForNsisExtraction" xml:space="preserve">
+    <value>Изчакване на разархивирането на деинсталатора на NSIS...</value>
+  </data>
+  <data name="Message_Automation_ProcessFailedToStart" xml:space="preserve">
+    <value>Процесът не успя да се стартира.</value>
+  </data>
+  <data name="UninstallHandler_StartDaemon" xml:space="preserve">
+    <value>Стартиране на модула за автоматизиране като фонова услуга.</value>
+  </data>
+  <data name="UninstallHandler_DaemonStoppedReason" xml:space="preserve">
+    <value>Фоновата услуга спря поради: </value>
+    <comment>This is followed by error/info message</comment>
+  </data>
+  <data name="UninstallHandler_InvalidProcessNumber" xml:space="preserve">
+    <value>{0} не е валидно число</value>
+  </data>
+  <data name="Auto_BadButtons" xml:space="preserve">
+    <value>No | Decline</value>
+    <comment>Used to select buttons to automatically press when silently uninstallng some programs.
+These are texts displayed on buttons that you most likely do not you want to press. Separated by |</comment>
+  </data>
+  <data name="Auto_CancelButtons" xml:space="preserve">
+    <value>Cancel | Abort | Back</value>
+    <comment>Used to select buttons to automatically press when silently uninstallng some programs.
+These are texts displayed on buttons that you never want to press.
+Separated by |</comment>
+  </data>
+  <data name="Auto_GoodButtons" xml:space="preserve">
+    <value>Uninstall | OK | Accept | Apply | Close | Yes | Delete | Remove | Clean</value>
+    <comment>Used to select buttons to automatically press when silently uninstallng some programs.
+These are texts displayed on buttons that you most likely  want to press to progress the uninstallation.
+Separated by |</comment>
+  </data>
+</root>

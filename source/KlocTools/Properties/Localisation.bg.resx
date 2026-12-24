@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Enums_YesNoAsk_Ask" xml:space="preserve">
+    <value>Попитай</value>
+  </data>
+  <data name="Error_SeparateArgsFromCommand_Empty" xml:space="preserve">
+    <value>Името на файла не може да е празно.</value>
+  </data>
+  <data name="Error_SeparateArgsFromCommand_MissingQuotationMark" xml:space="preserve">
+    <value>Липсва затварящата кавичка.</value>
+  </data>
+  <data name="Error_SeparateArgsFromCommand_NoDot" xml:space="preserve">
+    <value>Името на файла трябва да съдържа разширение, отделено с точка.</value>
+  </data>
+  <data name="FileSize_GB_Long" xml:space="preserve">
+    <value>Гигабайта</value>
+  </data>
+  <data name="FileSize_GB_Short" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="FileSize_KB_Long" xml:space="preserve">
+    <value>Килобайта</value>
+  </data>
+  <data name="FileSize_KB_Short" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="FileSize_MB_Long" xml:space="preserve">
+    <value>Мегабайта</value>
+  </data>
+  <data name="FileSize_MB_Short" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="FileSize_TB_Long" xml:space="preserve">
+    <value>Терабайта</value>
+  </data>
+  <data name="FileSize_TB_Short" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Не</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Days_Since" xml:space="preserve">
+    <value>Преди {0} дни</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Days_Single" xml:space="preserve">
+    <value>Вчера</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Hours_Since" xml:space="preserve">
+    <value>Преди {0} часа</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Hours_Single" xml:space="preserve">
+    <value>Преди един час</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_JustNow" xml:space="preserve">
+    <value>Току-що</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Minutes_Since" xml:space="preserve">
+    <value>Преди {0} минути</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Minutes_Single" xml:space="preserve">
+    <value>Преди една минута</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Months_Since" xml:space="preserve">
+    <value>Преди {0} месеца</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Months_Single" xml:space="preserve">
+    <value>Преди един месец</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Years_Since" xml:space="preserve">
+    <value>Преди {0} години</value>
+  </data>
+  <data name="ToFuzzyTimeSinceString_Years_Single" xml:space="preserve">
+    <value>Преди една година</value>
+  </data>
+  <data name="PremadeDialogs_GenericError_InnerExceptionTitle" xml:space="preserve">
+    <value>Вътрешна грешка: </value>
+  </data>
+  <data name="PremadeDialogs_GenericError_Heading" xml:space="preserve">
+    <value>В приложението възникна неочаквана грешка</value>
+  </data>
+  <data name="PremadeDialogs_GenericError_Title" xml:space="preserve">
+    <value>Неочаквана грешка</value>
+  </data>
+  <data name="PremadeDialogs_KillRunningProcessesQuestion_Details" xml:space="preserve">
+    <value>Може да загубите незаписани данни. За да предотвратите това, затворете приложенията ръчно.</value>
+  </data>
+  <data name="PremadeDialogs_KillRunningProcessesQuestion_Message" xml:space="preserve">
+    <value>Сигурни ли сте, че искате да прекратите всички процеси? </value>
+  </data>
+  <data name="PremadeDialogs_KillRunningProcessesQuestion_Title" xml:space="preserve">
+    <value>Прекратяване на работещите процеси</value>
+  </data>
+  <data name="RegistryTools_AddRegToRegistry_FileNotExist" xml:space="preserve">
+    <value>Пътят не сочи към валиден .reg файл</value>
+  </data>
+  <data name="RegistryTools_RemoveRegistryKey_PathEmptyNull" xml:space="preserve">
+    <value>Пътят не може да бъде празен или null</value>
+  </data>
+  <data name="RegistryTools_RemoveRegistryKey_PointsAtRoot" xml:space="preserve">
+    <value>Пътят не може да сочи към коренов ключ</value>
+  </data>
+  <data name="RegistryTools_RemoveRegistryKey_RemoveDefault" xml:space="preserve">
+    <value>Стойността по подразбиране не може да бъде премахната</value>
+  </data>
+  <data name="PremadeDialogs_GenericErrorExtendedSafe_Heading" xml:space="preserve">
+    <value>Подробности за грешката:</value>
+  </data>
+  <data name="PremadeDialogs_GenericError_Details" xml:space="preserve">
+    <value>Въпреки че тази грешка не налага затваряне на приложението, някои функции може да спрат да работят. Повечето грешки, свързани с файловата система, могат безопасно да бъдат пренебрегнати.
+
+Съобщение за грешка: {0}
+
+Можете да копирате подробна информация за грешката в клипборда чрез бутона „Копиране“. Помислете дали да не изпратите информацията на разработчика.</value>
+  </data>
+  <data name="FileInfo_CreationTime" xml:space="preserve">
+    <value>Дата на създаване</value>
+  </data>
+  <data name="FileInfo_LastAccessTime" xml:space="preserve">
+    <value>Последен достъп</value>
+  </data>
+  <data name="FileInfo_LastWriteTime" xml:space="preserve">
+    <value>Последна промяна</value>
+  </data>
+  <data name="FileInfo_Attributes" xml:space="preserve">
+    <value>Атрибути</value>
+  </data>
+  <data name="FileInfo_IsReadOnly" xml:space="preserve">
+    <value>Само за четене</value>
+  </data>
+  <data name="FileInfo_FullName" xml:space="preserve">
+    <value>Пълно име</value>
+  </data>
+  <data name="FileInfo_FileName" xml:space="preserve">
+    <value>Име на файла</value>
+  </data>
+  <data name="FileInfo_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="FileInfo_Directory" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="FileInfo_Exists" xml:space="preserve">
+    <value>Съществува на диска</value>
+  </data>
+  <data name="FileInfo_Comments" xml:space="preserve">
+    <value>Коментар</value>
+  </data>
+  <data name="FileInfo_CompanyName" xml:space="preserve">
+    <value>Име на фирмата</value>
+  </data>
+  <data name="FileInfo_FileDescription" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="FileInfo_FileVersion" xml:space="preserve">
+    <value>Версия на файла</value>
+  </data>
+  <data name="FileInfo_InternalName" xml:space="preserve">
+    <value>Вътрешно име</value>
+  </data>
+  <data name="FileInfo_Language" xml:space="preserve">
+    <value>Език</value>
+  </data>
+  <data name="FileInfo_LegalCopyright" xml:space="preserve">
+    <value>Авторски права</value>
+  </data>
+  <data name="FileInfo_LegalTrademarks" xml:space="preserve">
+    <value>Търговски марки</value>
+  </data>
+  <data name="FileInfo_OriginalFilename" xml:space="preserve">
+    <value>Оригинално име на файла</value>
+  </data>
+  <data name="FileInfo_ProductName" xml:space="preserve">
+    <value>Име на продукта</value>
+  </data>
+  <data name="FileInfo_ProductVersion" xml:space="preserve">
+    <value>Версия на продукта</value>
+  </data>
+</root>

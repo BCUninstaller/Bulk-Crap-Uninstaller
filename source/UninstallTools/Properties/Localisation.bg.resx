@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutUrl" xml:space="preserve">
+    <value>Уебсайт</value>
+  </data>
+  <data name="BundleProviderKey" xml:space="preserve">
+    <value>Код на продукта</value>
+  </data>
+  <data name="DisplayName" xml:space="preserve">
+    <value>Показвано име</value>
+  </data>
+  <data name="DisplayNameTrimmed" xml:space="preserve">
+    <value>Съкратено показвано име</value>
+  </data>
+  <data name="DisplayVersion" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="EstimatedSize" xml:space="preserve">
+    <value>Приблизителен размер</value>
+  </data>
+  <data name="InstallDate" xml:space="preserve">
+    <value>Дата на инсталиране</value>
+  </data>
+  <data name="InstallLocation" xml:space="preserve">
+    <value>Инсталационна папка</value>
+  </data>
+  <data name="InstallSource" xml:space="preserve">
+    <value>Източник на инсталацията</value>
+  </data>
+  <data name="Is64Bit" xml:space="preserve">
+    <value>64-битово приложение</value>
+  </data>
+  <data name="IsProtected" xml:space="preserve">
+    <value>Защитено</value>
+  </data>
+  <data name="IsUpdate" xml:space="preserve">
+    <value>Актуализация</value>
+  </data>
+  <data name="IsValid" xml:space="preserve">
+    <value>Валидно</value>
+  </data>
+  <data name="ModifyPath" xml:space="preserve">
+    <value>Команда за промяна</value>
+  </data>
+  <data name="Publisher" xml:space="preserve">
+    <value>Име на издателя</value>
+  </data>
+  <data name="PublisherTrimmed" xml:space="preserve">
+    <value>Съкратено име на издателя</value>
+  </data>
+  <data name="QuietUninstallPossible" xml:space="preserve">
+    <value>Възможно е тихо деинсталиране</value>
+  </data>
+  <data name="QuietUninstallString" xml:space="preserve">
+    <value>Команда за тихо деинсталиране</value>
+  </data>
+  <data name="RegistryKeyName" xml:space="preserve">
+    <value>Име на ключа в регистъра</value>
+  </data>
+  <data name="RegistryPath" xml:space="preserve">
+    <value>Път в регистъра</value>
+  </data>
+  <data name="SystemComponent" xml:space="preserve">
+    <value>Системен компонент</value>
+  </data>
+  <data name="UninstallerFullFilename" xml:space="preserve">
+    <value>Име на файла на деинсталатора</value>
+  </data>
+  <data name="UninstallerKind" xml:space="preserve">
+    <value>Вид деинсталатор</value>
+  </data>
+  <data name="UninstallPossible" xml:space="preserve">
+    <value>Възможно е деинсталиране</value>
+  </data>
+  <data name="UninstallString" xml:space="preserve">
+    <value>Команда за деинсталиране</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Коментар</value>
+  </data>
+  <data name="DisplayIcon" xml:space="preserve">
+    <value>Показвана икона</value>
+  </data>
+  <data name="Error_InvalidPath" xml:space="preserve">
+    <value>Невалиден път</value>
+  </data>
+  <data name="JunkRemover_Confidence" xml:space="preserve">
+    <value>Надеждност</value>
+  </data>
+  <data name="ManagerError_PrematureWorkerStop" xml:space="preserve">
+    <value>Процесът на деинсталиране е спрял преждевременно</value>
+  </data>
+  <data name="ManagerError_Skipped" xml:space="preserve">
+    <value>Пропуснато от потребителя</value>
+  </data>
+  <data name="UninstallerLocation" xml:space="preserve">
+    <value>Папка на деинсталатора</value>
+  </data>
+  <data name="UninstallError_Nowaytouninstall" xml:space="preserve">
+    <value>Няма валиден начин за деинсталиране на този запис</value>
+  </data>
+  <data name="UninstallError_UninstallerReturnedCode" xml:space="preserve">
+    <value>Деинсталаторът върна код за грешка: </value>
+  </data>
+  <data name="Confidence_Bad" xml:space="preserve">
+    <value>Лоша</value>
+  </data>
+  <data name="Confidence_Good" xml:space="preserve">
+    <value>Добра</value>
+  </data>
+  <data name="Confidence_Questionable" xml:space="preserve">
+    <value>Съмнителна</value>
+  </data>
+  <data name="Confidence_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Confidence_VeryGood" xml:space="preserve">
+    <value>Много добра</value>
+  </data>
+  <data name="ParentKeyName" xml:space="preserve">
+    <value>Основен деинсталатор</value>
+    <comment>Most of the time used to show parent application of an update</comment>
+  </data>
+  <data name="ConfidencePart_CompanyNameDidNotMatch" xml:space="preserve">
+    <value>Името на фирмата не съвпада</value>
+  </data>
+  <data name="ConfidencePart_CompanyNameMatch" xml:space="preserve">
+    <value>Името на фирмата съвпада</value>
+  </data>
+  <data name="ConfidencePart_DirectoryStillUsed" xml:space="preserve">
+    <value>Папката се използва от други инсталирани приложения</value>
+  </data>
+  <data name="ConfidencePart_ExplicitConnection" xml:space="preserve">
+    <value>Елементът е изрично посочен в деинсталатора</value>
+  </data>
+  <data name="ConfidencePart_IsUninstallerRegistryKey" xml:space="preserve">
+    <value>Запис на деинсталатора в регистъра</value>
+  </data>
+  <data name="ConfidencePart_ItemNameEqualsCompanyName" xml:space="preserve">
+    <value>Елементът изглежда обхваща цяла категория на издателя</value>
+  </data>
+  <data name="ConfidencePart_ProductNameDodgyMatch" xml:space="preserve">
+    <value>Името на продукта не съвпада добре</value>
+  </data>
+  <data name="ConfidencePart_ProductNamePerfectMatch" xml:space="preserve">
+    <value>Името на продукта съвпада напълно</value>
+  </data>
+  <data name="ConfidencePart_QuestionableDirectoryName" xml:space="preserve">
+    <value>Името на папката е съмнително</value>
+  </data>
+  <data name="UninstallerType_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="UninstallerType_Msiexec" xml:space="preserve">
+    <value>Windows Installer</value>
+  </data>
+  <data name="UninstallerType_InnoSetup" xml:space="preserve">
+    <value>Inno Setup</value>
+  </data>
+  <data name="UninstallerType_Steam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="UninstallerType_NSIS" xml:space="preserve">
+    <value>Nullsoft Scriptable Install System </value>
+  </data>
+  <data name="UninstallerType_InstallShield" xml:space="preserve">
+    <value>InstallShield</value>
+  </data>
+  <data name="UninstallerType_SdbInst" xml:space="preserve">
+    <value>SDBInst</value>
+  </data>
+  <data name="UninstallStatus_Completed" xml:space="preserve">
+    <value>Завършено</value>
+  </data>
+  <data name="UninstallStatus_Failed" xml:space="preserve">
+    <value>Неуспешно</value>
+  </data>
+  <data name="UninstallStatus_Invalid" xml:space="preserve">
+    <value>Невалидно</value>
+  </data>
+  <data name="UninstallStatus_Protected" xml:space="preserve">
+    <value>Защитено</value>
+  </data>
+  <data name="UninstallStatus_Skipped" xml:space="preserve">
+    <value>Пропуснато</value>
+  </data>
+  <data name="UninstallStatus_Uninstalling" xml:space="preserve">
+    <value>Деинсталиране</value>
+  </data>
+  <data name="UninstallStatus_Waiting" xml:space="preserve">
+    <value>Изчакване</value>
+  </data>
+  <data name="IsRegistered" xml:space="preserve">
+    <value>Приложението е регистрирано</value>
+  </data>
+  <data name="UninstallListEditor_InvalidFilter" xml:space="preserve">
+    <value>Невалиден филтър</value>
+  </data>
+  <data name="UninstallListEditor_NewFilter" xml:space="preserve">
+    <value>Нов филтър</value>
+  </data>
+  <data name="UninstallListEditor_NothingMatched" xml:space="preserve">
+    <value>Няма съвпадения</value>
+  </data>
+  <data name="FilterComparisonMethod_Contains" xml:space="preserve">
+    <value>Съдържа</value>
+  </data>
+  <data name="FilterComparisonMethod_EndsWith" xml:space="preserve">
+    <value>Завършва с</value>
+  </data>
+  <data name="FilterComparisonMethod_Equals" xml:space="preserve">
+    <value>Е равно на</value>
+  </data>
+  <data name="FilterComparisonMethod_Regex" xml:space="preserve">
+    <value>Регулярен израз</value>
+  </data>
+  <data name="FilterComparisonMethod_StartsWith" xml:space="preserve">
+    <value>Започва с</value>
+  </data>
+  <data name="UninstallerType_WindowsFeature" xml:space="preserve">
+    <value>Компонент на Windows</value>
+    <comment>Used to mark windows features on the uninstaller list</comment>
+  </data>
+  <data name="FilterComparisonMethod_Any" xml:space="preserve">
+    <value>Съдържа поне едно</value>
+    <comment>As in "matches any word from this string"</comment>
+  </data>
+  <data name="StartupEntries" xml:space="preserve">
+    <value>Команди за автоматично стартиране</value>
+  </data>
+  <data name="StartupManager_Message_Delete_Details" xml:space="preserve">
+    <value>Вече няма да се стартират при зареждане на системата. Уверете се, че избраните елементи не са необходими, преди да ги премахнете.</value>
+  </data>
+  <data name="StartupManager_Message_Delete_Header" xml:space="preserve">
+    <value>Да се премахнат ли избраните програми от автоматичното стартиране?</value>
+  </data>
+  <data name="StartupManager_Message_Delete_Title" xml:space="preserve">
+    <value>Диспечер за автоматично стартиране</value>
+  </data>
+  <data name="StartupManager_Loading" xml:space="preserve">
+    <value>Зареждане...</value>
+  </data>
+  <data name="Confidence_PF_EmptyFolder" xml:space="preserve">
+    <value>Празна папка</value>
+  </data>
+  <data name="Confidence_PF_ExecsPresent" xml:space="preserve">
+    <value>Налични са изпълними файлове</value>
+  </data>
+  <data name="Confidence_PF_FilesPresent" xml:space="preserve">
+    <value>Налични са файлове</value>
+  </data>
+  <data name="Confidence_PF_ManyFilesPresent" xml:space="preserve">
+    <value>Налични са много файлове</value>
+  </data>
+  <data name="Confidence_PF_NameIsUsed" xml:space="preserve">
+    <value>Името на програмата е разпознато</value>
+  </data>
+  <data name="Confidence_PF_NoSubdirs" xml:space="preserve">
+    <value>Няма подпапки</value>
+  </data>
+  <data name="Confidence_PF_PublisherIsUsed" xml:space="preserve">
+    <value>Издателят е разпознат</value>
+  </data>
+  <data name="Confidence_Startup_IsRunOnce" xml:space="preserve">
+    <value>Записът ще се изпълни само веднъж</value>
+  </data>
+  <data name="Confidence_Startup_StartupMatched" xml:space="preserve">
+    <value>Записът съвпада с приложението</value>
+  </data>
+  <data name="Junk_Drive_GroupName" xml:space="preserve">
+    <value>Файлове и папки</value>
+  </data>
+  <data name="Junk_ProgramFilesOrphans_GroupName" xml:space="preserve">
+    <value>Остатъчна папка в Program Files</value>
+  </data>
+  <data name="Junk_Registry_GroupName" xml:space="preserve">
+    <value>Системен регистър</value>
+  </data>
+  <data name="Junk_Startup_GroupName" xml:space="preserve">
+    <value>Автоматично стартиране</value>
+  </data>
+  <data name="StartupManager_FailedEnable_FileNotFound" xml:space="preserve">
+    <value>Записът не можа да се включи, защото следният файл не е намерен:</value>
+  </data>
+  <data name="UninstallError_UninstallerTimedOut" xml:space="preserve">
+    <value>Времето за изчакване на деинсталатора изтече</value>
+  </data>
+  <data name="Startup_ShortName_Task" xml:space="preserve">
+    <value>Задача</value>
+    <comment>Fom Task Scheduler</comment>
+  </data>
+  <data name="Startup_Shortname_BrowserHelper" xml:space="preserve">
+    <value>Помощен обект на браузър (BHO)</value>
+  </data>
+  <data name="UninstallListItem_ValueEmpty" xml:space="preserve">
+    <value>Стойността не може да бъде null или празна</value>
+  </data>
+  <data name="UninstallListItem_NewLineInValue" xml:space="preserve">
+    <value>Стойността не може да съдържа нови редове</value>
+  </data>
+  <data name="Error_InvalidRegKeys" xml:space="preserve">
+    <value>Невалидни или неизвестни ключове за автоматично стартиране в регистъра:</value>
+  </data>
+  <data name="UninstallerType_StoreApp" xml:space="preserve">
+    <value>Приложение от Microsoft Store</value>
+  </data>
+  <data name="UninstallListEditor_NewCondition" xml:space="preserve">
+    <value>Ново условие</value>
+  </data>
+  <data name="IsOrphaned" xml:space="preserve">
+    <value>Нерегистрирано</value>
+    <comment>Present on the HDD but is not properly reported anywhere</comment>
+  </data>
+  <data name="ConfidencePart_IsStoreApp" xml:space="preserve">
+    <value>Премахването на данни от приложения от Store е проблематично</value>
+  </data>
+  <data name="UninstallerType_SimpleDelete" xml:space="preserve">
+    <value>Обикновено изтриване</value>
+  </data>
+  <data name="ConfidencePart_AllSubdirsMatched" xml:space="preserve">
+    <value>Папката е празна или ще бъде празна след премахване на остатъците.</value>
+  </data>
+  <data name="Startup_ShortName_Service" xml:space="preserve">
+    <value>Услуга</value>
+  </data>
+  <data name="ComparisonTargetInfo_AllProperties" xml:space="preserve">
+    <value>Всички свойства</value>
+    <comment>Used in the search box to specify what's being compared</comment>
+  </data>
+  <data name="Progress_MSI" xml:space="preserve">
+    <value>Сканиране на инсталираните MSI продукти...</value>
+  </data>
+  <data name="Progress_MSI_sub" xml:space="preserve">
+    <value>Намерени GUID на приложения: {0}</value>
+  </data>
+  <data name="Progress_Registry" xml:space="preserve">
+    <value>Сканиране на регистъра за деинсталатори...</value>
+  </data>
+  <data name="Progress_Registry_Gathering" xml:space="preserve">
+    <value>Събиране на ключовете в регистъра</value>
+  </data>
+  <data name="Progress_Registry_Processing" xml:space="preserve">
+    <value>Обработване на {0}</value>
+  </data>
+  <data name="Progress_GatherUninstallerInfo" xml:space="preserve">
+    <value>Генериране на липсваща информация за деинсталатори...</value>
+  </data>
+  <data name="Progress_DriveScan" xml:space="preserve">
+    <value>Сканиране на дисковете за приложения...</value>
+  </data>
+  <data name="Progress_DriveScan_Gathering" xml:space="preserve">
+    <value>Събиране на папките</value>
+  </data>
+  <data name="Progress_AppStores" xml:space="preserve">
+    <value>Сканиране на магазините за приложения...</value>
+  </data>
+  <data name="Progress_AppStores_Templates" xml:space="preserve">
+    <value>Търсене на шаблони за приложения</value>
+  </data>
+  <data name="Progress_AppStores_Steam" xml:space="preserve">
+    <value>Търсене на приложения от Steam</value>
+  </data>
+  <data name="Progress_AppStores_WinStore" xml:space="preserve">
+    <value>Търсене на приложения от Microsoft Store</value>
+  </data>
+  <data name="Progress_AppStores_WinFeatures" xml:space="preserve">
+    <value>Търсене на компоненти на Windows</value>
+  </data>
+  <data name="Progress_Merging" xml:space="preserve">
+    <value>Обединяване на откритите приложения...</value>
+  </data>
+  <data name="Progress_Merging_Stores" xml:space="preserve">
+    <value>Обединяване на приложенията от магазини</value>
+  </data>
+  <data name="Progress_Merging_Drives" xml:space="preserve">
+    <value>Обединяване на приложенията от дискове</value>
+  </data>
+  <data name="Progress_GeneratingInfo" xml:space="preserve">
+    <value>Генериране на липсващата информация...</value>
+  </data>
+  <data name="UninstallerType_WindowsUpdate" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="Progress_AppStores_WinUpdates" xml:space="preserve">
+    <value>Търсене на актуализации на Windows</value>
+  </data>
+  <data name="Junk_FirewallRule_GroupName" xml:space="preserve">
+    <value>Правило на защитната стена</value>
+  </data>
+  <data name="Junk_UserAssist_GroupName" xml:space="preserve">
+    <value>UserAssist (история на активността)</value>
+  </data>
+  <data name="Junk_WerReports_GroupName" xml:space="preserve">
+    <value>Доклади на Windows Error Reporting</value>
+  </data>
+  <data name="Junk_Progress_Startup" xml:space="preserve">
+    <value>Настройване на скенерите за остатъци...</value>
+  </data>
+  <data name="Junk_Progress_Finishing" xml:space="preserve">
+    <value>Приключване...</value>
+  </data>
+  <data name="Junk_AppCompat_GroupName" xml:space="preserve">
+    <value>Съвместимост на приложенията</value>
+  </data>
+  <data name="Junk_Clsid_GroupName" xml:space="preserve">
+    <value>CLSID класове</value>
+  </data>
+  <data name="Junk_UninstallerKey_GroupName" xml:space="preserve">
+    <value>Препратка към деинсталатор</value>
+  </data>
+  <data name="Junk_UninstallerLocation_GroupName" xml:space="preserve">
+    <value>Папка на деинсталатора</value>
+  </data>
+  <data name="Junk_Shortcut_GroupName" xml:space="preserve">
+    <value>Пряк път</value>
+  </data>
+  <data name="Junk_AudioPolicy_GroupName" xml:space="preserve">
+    <value>Конфигурация на аудиополитиката</value>
+  </data>
+  <data name="Junk_EventLog_GroupName" xml:space="preserve">
+    <value>Записи в системния дневник</value>
+  </data>
+  <data name="Junk_Tracing_GroupName" xml:space="preserve">
+    <value>Информация за проследяване</value>
+  </data>
+  <data name="Junk_InstalledFolders_GroupName" xml:space="preserve">
+    <value>Списък с инсталационни папки</value>
+  </data>
+  <data name="UninstallStatus_Paused" xml:space="preserve">
+    <value>На пауза</value>
+  </data>
+  <data name="UninstallerType_Chocolatey" xml:space="preserve">
+    <value>Chocolatey</value>
+  </data>
+  <data name="Progress_AppStores_Chocolatey" xml:space="preserve">
+    <value>Търсене на пакети от Chocolatey</value>
+  </data>
+  <data name="ChocolateyFactory_UninstallInChocolateyJunkName" xml:space="preserve">
+    <value>Деинсталиране в Chocolatey</value>
+    <comment>Shown in junk results window</comment>
+  </data>
+  <data name="HasStartupEntries" xml:space="preserve">
+    <value>Може да се стартира автоматично</value>
+  </data>
+  <data name="Progress_Startup" xml:space="preserve">
+    <value>Търсене на записи за автоматично стартиране</value>
+  </data>
+  <data name="Progress_AppStores_Oculus" xml:space="preserve">
+    <value>Търсене на приложения от Oculus</value>
+  </data>
+  <data name="UninstallerType_Oculus" xml:space="preserve">
+    <value>Oculus</value>
+  </data>
+  <data name="IsWebBrowser" xml:space="preserve">
+    <value>Уеб браузър</value>
+  </data>
+  <data name="UninstallerType_PowerShell" xml:space="preserve">
+    <value>PowerShell скрипт</value>
+  </data>
+  <data name="Junk_DebugTracing_GroupName" xml:space="preserve">
+    <value>Конфигурация за проследяване и регистриране на грешки</value>
+  </data>
+  <data name="Progress_AppStores_Scoop" xml:space="preserve">
+    <value>Търсене на пакети от Scoop</value>
+  </data>
+  <data name="Confidence_UsedBySimilarNamedApp" xml:space="preserve">
+    <value>Може да принадлежи на друго приложение с подобно име</value>
+    <comment>For example `AppX Extended` matching `AppX` when it belongs to the AppX application</comment>
+  </data>
+  <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
+    <value>Намира се директно в известна системна папка</value>
+  </data>
+  <data name="CustomNote" xml:space="preserve">
+    <value>Потребителска бележка</value>
+  </data>
+</root>
