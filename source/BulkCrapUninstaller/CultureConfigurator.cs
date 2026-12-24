@@ -74,6 +74,9 @@ namespace BulkCrapUninstaller
                 "ar-AE",
                 "ar-YE",
 
+                // bg - Bulgarian
+                "bg-BG",
+
                 // Czech
                 "cs-CZ",
 

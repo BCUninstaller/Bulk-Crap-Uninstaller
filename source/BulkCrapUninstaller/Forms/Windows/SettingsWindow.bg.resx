@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Команда преди началото на деинсталирането</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Команда след края на деинсталирането</value>
+  </data>
+  <data name="checkBoxColorblind.Text" xml:space="preserve">
+    <value>Режим за нарушено цветоусещане</value>
+  </data>
+  <data name="checkBoxDpiaware.Text" xml:space="preserve">
+    <value>Мащабиране на интерфейса според DPI</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>Двойно щракване в списъка с приложения</value>
+  </data>
+  <data name="groupBoxMisc.Text" xml:space="preserve">
+    <value>Други</value>
+  </data>
+  <data name="checkBoxAutoLoad.Text" xml:space="preserve">
+    <value>Автоматично зареждане на списъка „Default.bcul“ при стартиране</value>
+  </data>
+  <data name="checkBoxRatings.Text" xml:space="preserve">
+    <value>Включване на потребителските оценки</value>
+  </data>
+  <data name="checkBoxUpdateSearch.Text" xml:space="preserve">
+    <value>Проверка за актуализации при стартиране</value>
+  </data>
+  <data name="checkBoxSendStats.Text" xml:space="preserve">
+    <value>Изпращане на анонимна статистика за употребата</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Език на приложението:</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>Приложението трябва да бъде рестартирано, за да се приложи промяната на езика.</value>
+  </data>
+  <data name="radioButtonBackupAsk.Text" xml:space="preserve">
+    <value>Винаги питай за създаване</value>
+  </data>
+  <data name="radioButtonBackupNever.Text" xml:space="preserve">
+    <value>Никога не питай за създаване</value>
+  </data>
+  <data name="radioButtonBackupAuto.Text" xml:space="preserve">
+    <value>Автоматично създаване в папка:</value>
+  </data>
+  <data name="groupBoxBackup.Text" xml:space="preserve">
+    <value>Резервно копие преди премахване на остатъци</value>
+  </data>
+  <data name="checkBoxShowAllBadJunk.Text" xml:space="preserve">
+    <value>Винаги показвай остатъци с ниска надеждност</value>
+  </data>
+  <data name="checkBoxLoud.Text" xml:space="preserve">
+    <value>Питай за премахване на интерактивни деинсталатори от тиха задача</value>
+  </data>
+  <data name="checkBoxNeverFeedback.Text" xml:space="preserve">
+    <value>Никога не питай за отзив или помощ</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Търсене на остатъци след деинсталиране</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Създаване на точка за възстановяване преди деинсталиране</value>
+  </data>
+  <data name="groupBoxMessages.Text" xml:space="preserve">
+    <value>Диалогови прозорци</value>
+  </data>
+  <data name="checkBoxEnableExternal.Text" xml:space="preserve">
+    <value>Разрешаване на стартирането на външни приложения</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>Можете да зададете команди, които да се изпълнят преди и след деинсталирането. Всеки ред представлява една команда, изпълнявана както при използване на прозореца „Стартиране...“.
+
+BCU ще изчака текущата команда да приключи, преди да изпълни следващата.</value>
+  </data>
+  <data name="groupBoxExternal.Text" xml:space="preserve">
+    <value>Външни приложения</value>
+  </data>
+  <data name="button2.Text" xml:space="preserve">
+    <value>&amp;Затваряне</value>
+  </data>
+  <data name="tabPageGeneral.Text" xml:space="preserve">
+    <value>Общи</value>
+  </data>
+  <data name="groupBoxLanguage.Text" xml:space="preserve">
+    <value>Език</value>
+  </data>
+  <data name="tabPageInterface.Text" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="tabPageUninstallation.Text" xml:space="preserve">
+    <value>Деинсталиране</value>
+  </data>
+  <data name="labelWinUpdateInfo.Text" xml:space="preserve">
+    <value>Откриването на актуализации на Windows използва WUA, което е бавно. Може да отнеме няколко минути.</value>
+  </data>
+  <data name="checkBoxScanWinUpdates.Text" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="labelWinFeatureInfo.Text" xml:space="preserve">
+    <value>Откриването на компоненти на Windows използва WMI и може да е бавно или дори неуспешно при някои системи (обикновено поради повреда на системата).</value>
+  </data>
+  <data name="checkBoxScanWinFeatures.Text" xml:space="preserve">
+    <value>Компоненти на Windows</value>
+  </data>
+  <data name="checkBoxScanStoreApps.Text" xml:space="preserve">
+    <value>Приложения от Microsoft Store</value>
+  </data>
+  <data name="checkBoxScanSteam.Text" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="checkBoxScoop.Text" xml:space="preserve">
+    <value>Scoop</value>
+  </data>
+  <data name="checkBoxOculus.Text" xml:space="preserve">
+    <value>Oculus Store</value>
+  </data>
+  <data name="checkBoxChoco.Text" xml:space="preserve">
+    <value>Chocolatey</value>
+  </data>
+  <data name="groupBoxAppStores.Text" xml:space="preserve">
+    <value>Магазини за приложения за сканиране</value>
+  </data>
+  <data name="checkBoxScanRegistry.Text" xml:space="preserve">
+    <value>Системен регистър (препоръчва се да остане включено)</value>
+  </data>
+  <data name="checkBoxScanDrives.Text" xml:space="preserve">
+    <value>Дискове (открива нерегистрирани приложения)</value>
+  </data>
+  <data name="checkBoxPreDefined.Text" xml:space="preserve">
+    <value>Въз основа на предварително зададени правила</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Търсене на приложения в...</value>
+  </data>
+  <data name="tabPageDetection.Text" xml:space="preserve">
+    <value>Откриване</value>
+  </data>
+  <data name="tabPageExternal.Text" xml:space="preserve">
+    <value>Външни инструменти</value>
+  </data>
+  <data name="checkBoxRemovable.Text" xml:space="preserve">
+    <value>Сканиране на сменяеми носители</value>
+  </data>
+  <data name="checkBoxAutoInstallFolderDetect.Text" xml:space="preserve">
+    <value>Опит за автоматично откриване на потребителски инсталационни папки</value>
+  </data>
+  <data name="labelProgramFolders.Text" xml:space="preserve">
+    <value>Можете да посочите потребителски папки, в които инсталирате приложенията си (например D:\Applications). BCU ще ги използва за търсене на остатъци от деинсталиране, нерегистрирани приложения и други елементи. Списъкът не е задължителен, но помага на BCU да работи по-добре.
+
+Стандартните папки на Windows винаги се сканират и не е необходимо да ги добавяте.
+
+Въвеждайте пълни пътища, по един на ред. Невалидните пътища и несъществуващите папки ще бъдат пренебрегнати.</value>
+  </data>
+  <data name="groupBoxProgramFolders.Text" xml:space="preserve">
+    <value>Инсталационни папки на програмите</value>
+  </data>
+  <data name="tabPageFolders.Text" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Автоматично стартиране</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Мрежа</value>
+  </data>
+  <data name="tabPageMisc.Text" xml:space="preserve">
+    <value>Други</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Настройки на Bulk Crap Uninstaller</value>
+  </data>
+</root>
