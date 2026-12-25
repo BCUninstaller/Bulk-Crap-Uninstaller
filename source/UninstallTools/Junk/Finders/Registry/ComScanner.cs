@@ -208,13 +208,13 @@ namespace UninstallTools.Junk.Finders.Registry
                         using (var progIdKey = guidKey.OpenSubKey("ProgID"))
                         {
                             if (progIdKey != null)
-                                result.ProgId = progIdKey.GetValue(null, null) as string;
+                                result.ProgId = CleanProgId(progIdKey.GetValue(null, null) as string);
                         }
 
                         using (var indepProgIdKey = guidKey.OpenSubKey("VersionIndependentProgID"))
                         {
                             if (indepProgIdKey != null)
-                                result.VersionIndependentProgId = indepProgIdKey.GetValue(null, null) as string;
+                                result.VersionIndependentProgId = CleanProgId(indepProgIdKey.GetValue(null, null) as string);
                         }
 
                         results.Add(result);
@@ -273,6 +273,15 @@ namespace UninstallTools.Junk.Finders.Registry
             // Treat missing/invalid GUID text as non-target so callers can safely skip it.
             if (string.IsNullOrEmpty(guid)) return true;
             return guid.Contains("-0000-") || guid[0] != '{';
+        }
+
+        /// <summary>
+        /// Treat blank ProgIDs as missing. Opening a subkey with a blank name returns the parent key,
+        /// so a blank ProgID would mark the entire Classes key as junk.
+        /// </summary>
+        internal static string CleanProgId(string progId)
+        {
+            return string.IsNullOrWhiteSpace(progId?.Trim('\\', ' ')) ? null : progId;
         }
 
         private RegistryKeyJunk JunkFromKey(ApplicationUninstallerEntry target, RegistryKey targetKey)
