@@ -76,7 +76,12 @@
             <CheckBox x:Name="FinishSleepCheck" Grid.Column="0" Content="Put PC to sleep when done" IsCheckedChanged="OnSleepCheckChanged" />
             <TextBlock x:Name="FooterHint" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="#8C8C96" TextTrimming="CharacterEllipsis"
                        Text="If the process appears to be stuck you can click Skip or Terminate." />
-            <Button x:Name="CloseButton" Grid.Column="3" Content="Cancel" MinWidth="110" Click="OnCloseClick" />
+            <Button x:Name="CloseButton" Grid.Column="3" MinWidth="116" Padding="12,6" Click="OnCloseClick">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock x:Name="CloseGlyph" Classes="glyph" Text="&#xE711;" />
+                    <TextBlock x:Name="CloseLabel" Text="Cancel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
         </Grid>
     </Grid>
 </Window>

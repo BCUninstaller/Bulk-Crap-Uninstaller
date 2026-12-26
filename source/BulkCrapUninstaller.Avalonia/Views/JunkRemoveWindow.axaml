@@ -58,10 +58,25 @@
 
         <!-- Footer -->
         <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
-            <Button x:Name="ExportButton" Grid.Column="0" Content="Export..." MinWidth="96" Click="OnExportClick" />
+            <Button x:Name="ExportButton" Grid.Column="0" MinWidth="104" Padding="12,6" Click="OnExportClick" ToolTip.Tip="Export the visible junk items to a text file">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE896;" />
+                    <TextBlock Text="Export..." VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
             <TextBlock x:Name="SelectionSummary" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="#9A9AA4" HorizontalAlignment="Right" Margin="0,0,8,0" />
-            <Button x:Name="CancelButton" Grid.Column="2" Content="Cancel" MinWidth="100" Click="OnCancelClick" />
-            <Button x:Name="AcceptButton" Grid.Column="3" Content="Delete selected" MinWidth="130" Classes="accent" Click="OnAcceptClick" />
+            <Button x:Name="CancelButton" Grid.Column="2" MinWidth="100" Padding="12,6" Click="OnCancelClick" ToolTip.Tip="Cancel leftover removal">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE711;" />
+                    <TextBlock Text="Cancel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="AcceptButton" Grid.Column="3" MinWidth="140" Padding="14,6" Classes="accent" Click="OnAcceptClick" ToolTip.Tip="Delete the selected leftover items">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE74D;" />
+                    <TextBlock Text="Delete selected" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
         </Grid>
     </Grid>
 </Window>

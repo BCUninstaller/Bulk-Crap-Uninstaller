@@ -247,7 +247,8 @@ namespace BulkCrapUninstaller.Avalonia.Views
                 WalkAwayBanner.IsVisible = onlySilentRemaining;
 
                 CloseButton.IsEnabled = true;
-                CloseButton.Content = Buttons.ButtonCancel;
+                CloseLabel.Text = Buttons.ButtonCancel;
+                CloseGlyph.Text = "\uE711";
 
                 var progress = uninstList.Count(x => x.CurrentStatus != UninstallStatus.Waiting);
                 var statusString = string.Join("; ",
@@ -294,7 +295,8 @@ namespace BulkCrapUninstaller.Avalonia.Views
             StatusLabel.Text = Localisable.UninstallProgressWindow_TaskDoneNextStep;
             Progress.IsIndeterminate = false;
             Progress.Value = Progress.Maximum;
-            CloseButton.Content = Buttons.ButtonClose;
+            CloseLabel.Text = Buttons.ButtonClose;
+            CloseGlyph.Text = "\uE711";
             CloseButton.IsEnabled = true;
             HeaderGlyph.Text = "\uE73E";
             HeaderGlyph.Foreground = UiColors.SuccessBrush;

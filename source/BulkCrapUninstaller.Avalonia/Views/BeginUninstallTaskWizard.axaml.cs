@@ -166,10 +166,11 @@ namespace BulkCrapUninstaller.Avalonia.Views
         private void UpdatePageButtons()
         {
             PrevButton.IsEnabled = _pageNumber > 0 && (_pageNumber != 1 || _anyRelatedUninstallers);
-            NextButton.IsEnabled = _pageNumber < 4 || true;
-            NextButton.Content = _pageNumber == 4 ? "BEGIN UNINSTALLATION" : "Continue";
-            if (_pageNumber == 4)
-                NextButton.Classes.Add("accent");
+            NextButton.IsEnabled = true;
+            var isFinalPage = _pageNumber == 4;
+            NextLabel.Text = isFinalPage ? "BEGIN UNINSTALLATION" : "Continue";
+            NextGlyph.Text = isFinalPage ? "\uE768" : "\uE72A";
+            ToolTip.SetTip(NextButton, isFinalPage ? "Start uninstalling the selected applications" : "Go to the next page");
         }
 
         /// <summary>Applies side effects of entering a page and returns a page number to redirect to, if any.</summary>

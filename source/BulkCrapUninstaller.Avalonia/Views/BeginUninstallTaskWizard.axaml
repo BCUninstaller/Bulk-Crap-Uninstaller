@@ -65,7 +65,12 @@
                     </Grid>
                 </Border>
                 <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                    <Button x:Name="SmartSortButton" Grid.Column="0" Content="Intelligent sort" Click="OnSmartSortClick" />
+                    <Button x:Name="SmartSortButton" Grid.Column="0" Padding="12,6" Click="OnSmartSortClick" ToolTip.Tip="Sort the task intelligently (loud and large items first)">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <TextBlock Classes="glyph" Text="&#xE8CB;" />
+                            <TextBlock Text="Intelligent sort" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                     <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="12" Foreground="#8C8C96" VerticalAlignment="Center"
                                Text="The initial order depends on your uninstall settings. Note: BCU can change the order if concurrent uninstallation is enabled." />
                 </Grid>
@@ -118,10 +123,25 @@
 
         <!-- Footer -->
         <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,16,0,0">
-            <Button x:Name="ExitButton" Grid.Column="0" Content="Cancel" MinWidth="96" Click="OnExitClick" />
+            <Button x:Name="ExitButton" Grid.Column="0" MinWidth="100" Padding="12,6" Click="OnExitClick" ToolTip.Tip="Cancel the uninstallation task">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE711;" />
+                    <TextBlock Text="Cancel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
             <TextBlock x:Name="ProgressText" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" Foreground="#8C8C96" />
-            <Button x:Name="PrevButton" Grid.Column="2" Content="Back" MinWidth="96" Click="OnPrevClick" />
-            <Button x:Name="NextButton" Grid.Column="3" Content="Continue" MinWidth="110" Click="OnNextClick" Classes="accent" />
+            <Button x:Name="PrevButton" Grid.Column="2" MinWidth="100" Padding="12,6" Click="OnPrevClick" ToolTip.Tip="Go to the previous page">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE72B;" />
+                    <TextBlock Text="Back" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="NextButton" Grid.Column="3" MinWidth="128" Padding="14,6" Click="OnNextClick" Classes="accent" ToolTip.Tip="Go to the next page">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock x:Name="NextGlyph" Classes="glyph" Text="&#xE72A;" />
+                    <TextBlock x:Name="NextLabel" Text="Continue" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
         </Grid>
     </Grid>
 </Window>
