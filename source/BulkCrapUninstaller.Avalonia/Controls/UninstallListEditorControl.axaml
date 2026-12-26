@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:BulkCrapUninstaller.Avalonia.Controls"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.UninstallListEditorControl">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+        <!-- Uninstall list actions -->
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="UNINSTALL LIST" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+                <Button x:Name="OpenButton" Grid.Row="0" Grid.Column="0" Content="Open..." HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnOpenClick" />
+                <Button x:Name="SaveButton" Grid.Row="0" Grid.Column="1" Content="Save" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnSaveClick" />
+                <Button x:Name="SaveDefaultButton" Grid.Row="1" Grid.Column="0" Content="Save default" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnSaveDefaultClick" />
+                <Button x:Name="DeleteDefaultButton" Grid.Row="1" Grid.Column="1" Content="Delete default" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnDeleteDefaultClick" />
+            </Grid>
+            <Button x:Name="BasicFiltersButton" Content="Back to basic filters" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnBasicFiltersClick" />
+        </StackPanel>
+
+        <!-- Filters -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <ListBox x:Name="FiltersList" MinHeight="130" MaxHeight="210" SelectionChanged="OnFilterSelectionChanged" Background="#252529" BorderBrush="#3A3A42" BorderThickness="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <TextBlock Text="{Binding Name}" FontSize="12.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TypeText}" FontSize="11" Foreground="#4CC2FF" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding CountText}" FontSize="11" Foreground="#8C8C96" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Column="1" Spacing="4">
+                <Button x:Name="AddFilterButton" Content="+" Width="34" ToolTip.Tip="Add a new filter" Click="OnAddFilterClick" />
+                <Button x:Name="RemoveFilterButton" Content="−" Width="34" ToolTip.Tip="Remove the selected filter" Click="OnRemoveFilterClick" />
+                <Button x:Name="ImportFilterButton" Content="⇩" Width="34" ToolTip.Tip="Import filters from another list" Click="OnImportFilterClick" />
+                <Button x:Name="AddSelectedButton" Content="★" Width="34" ToolTip.Tip="Add selected applications as filters" Click="OnAddSelectedClick" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Selected filter editor -->
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="FilterEditorPanel" Spacing="6" Margin="0,0,4,0">
+                <TextBlock Text="Filter name" FontSize="11" Foreground="#9A9AA4" />
+                <TextBox x:Name="FilterNameBox" TextChanged="OnFilterNameChanged" />
+                <TextBlock Text="Filter type" FontSize="11" Foreground="#9A9AA4" />
+                <ComboBox x:Name="FilterTypeBox" HorizontalAlignment="Stretch" SelectionChanged="OnFilterTypeChanged" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                    <TextBlock Text="Conditions" FontSize="11" Foreground="#9A9AA4" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                        <Button x:Name="AddConditionButton" Content="+" Width="28" Height="24" Padding="0" ToolTip.Tip="Add condition" Click="OnAddConditionClick" />
+                        <Button x:Name="RemoveConditionButton" Content="−" Width="28" Height="24" Padding="0" ToolTip.Tip="Remove condition" Click="OnRemoveConditionClick" />
+                    </StackPanel>
+                </Grid>
+                <ListBox x:Name="ConditionsList" MinHeight="80" MaxHeight="150" SelectionChanged="OnConditionSelectionChanged" Background="#252529" BorderBrush="#3A3A42" BorderThickness="1" />
+                <Border Background="#252529" BorderBrush="#33333A" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+                    <controls:FilterEditorControl x:Name="ConditionEditor" />
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText" FontSize="11" Foreground="#8C8C96" TextWrapping="Wrap" />
+    </Grid>
+</UserControl>

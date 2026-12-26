@@ -1,0 +1,8 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BulkCrapUninstaller.Avalonia.Controls"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.ProcessWaiterWindow"
+        Title="Waiting for processes to exit..." Width="620" SizeToContent="Height" CanResize="False"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="#FF202024">
+    <controls:ProcessWaiterControl x:Name="Waiter" Margin="24,20" />
+</Window>

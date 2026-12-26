@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.NewsPopup"
+        Title="BCUninstaller news" Width="580" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico"
+        PointerReleased="OnRootPointerReleased">
+    <StackPanel Margin="26,22,26,20" Spacing="10">
+        <TextBlock x:Name="TitleLabel" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" TextWrapping="Wrap" />
+        <TextBlock Text="Thank you for using BCUninstaller! Here are some useful links:" FontSize="13" Foreground="#B8B8C2" TextWrapping="Wrap" />
+        <StackPanel Spacing="6" Margin="0,4">
+            <Button Classes="link" Content="View release notes and changelog" HorizontalAlignment="Left" Click="OnReleaseNotesClick" />
+            <Button Classes="link" Content="View the source code or contribute" HorizontalAlignment="Left" Click="OnSourceClick" />
+            <Button Classes="link" Content="Read the licence" HorizontalAlignment="Left" Click="OnLicenseClick" />
+            <Button Classes="link" Content="Read the privacy policy" HorizontalAlignment="Left" Click="OnPrivacyClick" />
+            <Button Classes="link" Content="Read the help file" HorizontalAlignment="Left" Click="OnHelpClick" />
+            <Button Classes="link" Content="Send feedback / Contact the developer" HorizontalAlignment="Left" Click="OnFeedbackClick" />
+            <Button Classes="link" Content="Donate (PayPal, Bitcoin, Steam gifts)" HorizontalAlignment="Left" Click="OnDonateClick" />
+        </StackPanel>
+        <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                   Text="Donations help keep me interested in this project, as well as pay for code signing certificates, hosting, and other necessities." />
+        <CheckBox x:Name="NeverShowCheck" Content="Never show this window again" Margin="0,4,0,0" />
+        <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+            <TextBlock Text="(Click anywhere to close this dialog)" FontSize="11" Foreground="#7A7A84" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="Close" MinWidth="100" Classes="accent" Click="OnCloseClick" />
+        </Grid>
+    </StackPanel>
+</Window>

@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.DebugWindow"
+        Title="Debug window" Width="760" Height="660" MinWidth="620" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="*,Auto" Margin="20,16,20,14" RowSpacing="10">
+        <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="12" Margin="0,0,8,0">
+                <TextBlock Text="Debug window" FontSize="21" FontWeight="SemiBold" Foreground="#F3F3F3" />
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Settings and state" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <CheckBox x:Name="FilterHideMicrosoftCheck" Content="FilterHideMicrosoft" />
+                        <CheckBox x:Name="DebugCheck" Content="Debug mode (takes effect after restart)" />
+                        <CheckBox x:Name="IsInstalledCheck" Content="Override: IsInstalled" />
+                        <CheckBox x:Name="SysRestoreCheck" Content="System restore available" IsEnabled="False" />
+                        <TextBlock x:Name="StateInfoText" FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap" />
+                        <Button Content="Send updates to setting handlers" HorizontalAlignment="Left" Click="OnSendSettingUpdatesClick" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Usage statistics" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Finish collecting data" Click="OnFinishUsageClick" />
+                            <Button Content="Send usage data" Click="OnSendUsageClick" />
+                            <Button Content="Open settings" Click="OnOpenSettingsClick" />
+                            <Button Content="Restart application" Click="OnRestartClick" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Message boxes" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                                   Text="Invoke one of the MessageBoxes helper methods directly. Parameters are filled from the fields below based on their type." />
+                        <ComboBox x:Name="MessageMethodCombo" HorizontalAlignment="Stretch" />
+                        <Grid ColumnDefinitions="*,110,Auto" ColumnSpacing="8">
+                            <TextBox x:Name="MessageTextBox" Watermark="Text / lines" />
+                            <NumericUpDown x:Name="MessageNumberBox" Grid.Column="1" Minimum="0" Maximum="100" Value="1" FormatString="0" />
+                            <Button x:Name="GoMessagesButton" Grid.Column="2" Content="Go" MinWidth="80" Click="OnGoMessagesClick" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Crash tests" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                                   Text="These buttons throw an unhandled exception to test crash reporting. The application will close." />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Throw on background thread" Click="OnCrashBackgroundClick" />
+                            <Button Content="Throw on UI thread" Click="OnCrashUiClick" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="1" Content="Close" MinWidth="100" HorizontalAlignment="Right" Click="OnCloseClick" />
+    </Grid>
+</Window>

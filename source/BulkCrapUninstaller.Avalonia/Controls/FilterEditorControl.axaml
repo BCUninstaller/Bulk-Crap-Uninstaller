@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.FilterEditorControl">
+    <StackPanel Spacing="6">
+        <TextBox x:Name="SearchBox" Watermark="Search..." IsVisible="True" TextChanged="OnSearchTextChanged" />
+        <StackPanel x:Name="ConditionPanel" Spacing="3" IsVisible="False">
+            <TextBlock Text="Filter text" FontSize="11" Foreground="#9A9AA4" />
+            <TextBox x:Name="FilterTextBox" TextChanged="OnFilterTextChanged" />
+        </StackPanel>
+        <ComboBox x:Name="MethodBox" HorizontalAlignment="Stretch" SelectionChanged="OnMethodChanged" />
+        <ComboBox x:Name="TargetBox" HorizontalAlignment="Stretch" SelectionChanged="OnTargetChanged" />
+        <CheckBox x:Name="InvertCheck" Content="Invert results" IsCheckedChanged="OnInvertChanged" />
+    </StackPanel>
+</UserControl>

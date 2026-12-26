@@ -1,0 +1,127 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BulkCrapUninstaller.Avalonia.Controls"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.BeginUninstallTaskWizard"
+        Title="Begin new uninstallation task" Width="940" Height="700" MinWidth="780" MinHeight="560"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24,20,24,18">
+        <!-- Page heading -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+            <TextBlock x:Name="HeadingText" FontSize="20" FontWeight="SemiBold" Foreground="#F3F3F3" />
+            <TextBlock x:Name="SubHeadingText" FontSize="12.5" Foreground="#A8A8B2" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Pages -->
+        <Grid Grid.Row="1">
+            <!-- Page 0: Related applications -->
+            <Grid x:Name="PageRelated" RowDefinitions="Auto,*,Auto" RowSpacing="8">
+                <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                           Text="This is a list of applications that might be related to the applications you selected to uninstall. You can add these applications to the uninstall queue by checking them." />
+                <Border Grid.Row="1" Background="#232327" BorderBrush="#34343B" BorderThickness="1" CornerRadius="8">
+                    <ListBox x:Name="RelatedList" Background="Transparent" BorderThickness="0" Padding="4">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,Auto,*,*" ColumnSpacing="10" Margin="4,2">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                                    <Image Grid.Column="1" Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding DisplayName}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="3" Text="{Binding RelatedText}" FontSize="12" Foreground="#9A9AA4" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+                <TextBlock Grid.Row="2" TextWrapping="Wrap" FontSize="12" Foreground="#8C8C96"
+                           Text="Make sure that you don't uninstall important software that other applications might still need to work properly." />
+            </Grid>
+
+            <!-- Page 1: Confirmation -->
+            <Grid x:Name="PageConfirmation" RowDefinitions="Auto,*,Auto" RowSpacing="8" IsVisible="False">
+                <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                           Text="This is a list of applications that will be uninstalled, in order from top to bottom. If you deselect the &quot;Uninstall&quot; field, the application will not be uninstalled. Quiet uninstallation can only be selected if it is available for an item." />
+                <Border Grid.Row="1" Background="#232327" BorderBrush="#34343B" BorderThickness="1" CornerRadius="8">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="70,70,*,260" Margin="14,8,14,6" ColumnSpacing="8">
+                            <TextBlock Grid.Column="0" Text="Uninstall" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock Grid.Column="1" Text="Quiet" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock Grid.Column="2" Text="Uninstaller name" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock Grid.Column="3" Text="Install location" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        </Grid>
+                        <ListBox Grid.Row="1" x:Name="ConfirmationList" Background="Transparent" BorderThickness="0" Padding="4">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="70,70,*,260" ColumnSpacing="8" Margin="4,2">
+                                        <CheckBox Grid.Column="0" IsChecked="{Binding UninstallEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding QuietEnabled, Mode=TwoWay}" IsEnabled="{Binding CanBeQuiet}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <Image Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding DisplayName}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="3" Text="{Binding InstallLocation}" FontSize="12" Foreground="#9A9AA4" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Button x:Name="SmartSortButton" Grid.Column="0" Content="Intelligent sort" Click="OnSmartSortClick" />
+                    <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="12" Foreground="#8C8C96" VerticalAlignment="Center"
+                               Text="The initial order depends on your uninstall settings. Note: BCU can change the order if concurrent uninstallation is enabled." />
+                </Grid>
+            </Grid>
+
+            <!-- Page 2: Running applications -->
+            <Grid x:Name="PageRunningApps" RowDefinitions="Auto,*" RowSpacing="8" IsVisible="False">
+                <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                           Text="Some applications might need to be closed before uninstalling. Close them or wait for them to exit, then continue." />
+                <controls:ProcessWaiterControl Grid.Row="1" x:Name="Waiter" />
+            </Grid>
+
+            <!-- Page 3: Settings -->
+            <ScrollViewer x:Name="PageSettings" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,0,8,0">
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                               Text="Change uninstallation settings. These settings are also available later in the Settings window of the uninstall progress window." />
+                    <controls:UninstallationSettingsControl x:Name="SettingsControl" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Page 4: Final summary -->
+            <ScrollViewer x:Name="PageFinal" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12" Margin="0,0,8,0">
+                    <Border Background="#252A33" BorderBrush="#3A4A5E" BorderThickness="1" CornerRadius="8" Padding="14,10">
+                        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#D6E4F5"
+                                   Text="Please make sure the following information is correct before starting the uninstallation. This is the last chance!" />
+                    </Border>
+                    <Border Background="#232327" BorderBrush="#34343B" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                        <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Applications to uninstall" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="LabelApps" FontSize="12.5" TextWrapping="Wrap" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Total estimated size" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="LabelTotalSize" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Files still used by running processes" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="LabelFilesStillUsed" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Create a new restore point" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="LabelRestorePoint" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Uninstallation will be silent" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="LabelWillBeSilent" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Concurrent uninstallation is enabled" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" x:Name="LabelConcurrentEnabled" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="Other / Misc" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="6" Grid.Column="1" x:Name="LabelOther" FontSize="12.5" Foreground="#E8E8EE" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,16,0,0">
+            <Button x:Name="ExitButton" Grid.Column="0" Content="Cancel" MinWidth="96" Click="OnExitClick" />
+            <TextBlock x:Name="ProgressText" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" Foreground="#8C8C96" />
+            <Button x:Name="PrevButton" Grid.Column="2" Content="Back" MinWidth="96" Click="OnPrevClick" />
+            <Button x:Name="NextButton" Grid.Column="3" Content="Continue" MinWidth="110" Click="OnNextClick" Classes="accent" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,181 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.FirstStartWindow"
+        Title="Welcome to BCUninstaller" Width="860" Height="660" MinWidth="720" MinHeight="540"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="*,Auto" Margin="24,20,24,16" RowSpacing="12">
+        <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="0,0,10,0">
+                <!-- Page 1: Welcome & language -->
+                <StackPanel x:Name="Page1" Spacing="12">
+                    <TextBlock Text="Welcome to BCUninstaller!" FontSize="24" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock Text="This wizard will give you a quick tour and help configure the application." FontSize="13.5" Foreground="#B8B8C2" />
+                    <Border Background="#20242A" BorderBrush="#2E3A48" BorderThickness="1" CornerRadius="10" Padding="18,14" Margin="0,4">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Bulk crap uninstaller" FontSize="26" FontWeight="Bold" Foreground="#4CC2FF" />
+                            <TextBlock Text="Remove large amounts of unwanted applications quickly" FontSize="12.5" Foreground="#8FA8C0" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Selected language" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="You can force BCUninstaller to use a specific localization if the default language is incorrect. A restart will be performed to apply the new language." />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ComboBox x:Name="LanguageCombo" Width="280" />
+                        <Button MinWidth="96" Padding="12,6" Click="OnLanguageApplyClick" ToolTip.Tip="Apply the selected language and restart">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <TextBlock Classes="glyph" Text="&#xE73E;" />
+                                <TextBlock Text="Apply" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="If you are willing to help translate BCUninstaller to your language, click on the link below to contact me. All help is greatly appreciated!" />
+                    <Button Classes="link" HorizontalAlignment="Left" Click="OnContactClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Classes="glyph" Text="&#xE715;" />
+                            <TextBlock Text="Open the contact form" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Page 2: List view -->
+                <StackPanel x:Name="Page2" Spacing="12" IsVisible="False">
+                    <TextBlock Text="Uninstaller list view" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0" Text="All of the uninstallers found in your system are in the main list view. Here are some ways to browse this data:" />
+                    <StackPanel Spacing="4" Margin="8,0,0,0">
+                        <TextBlock Text="● Use filters and search for keywords (in all columns)" FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● Sort uninstallers by any column" FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● Group similar uninstallers" FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● Change the columns shown from the column header menu" FontSize="12.5" Foreground="#B8B8C2" />
+                    </StackPanel>
+                    <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,10">
+                        <StackPanel Spacing="4">
+                            <CheckBox x:Name="CheckBoxGroups" Content="Show uninstallers in groups" />
+                            <CheckBox x:Name="CheckBoxCheckboxes" Content="Select using checkboxes" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Certified uninstallers" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" Margin="0,6,0,0" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Uninstallers can be signed with certificates issued by relevant authorities. If the certificate passes validation the software package has not been altered after it was signed, making it safe to uninstall." />
+                    <CheckBox x:Name="CheckBoxCertTest" Content="Highlight certified uninstallers" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A9AA4"
+                               Text="Verified uninstallers are marked in green, unverified are in blue. Warning: Verification can take a long time." />
+                </StackPanel>
+
+                <!-- Page 3: Advanced users -->
+                <StackPanel x:Name="Page3" Spacing="12" IsVisible="False">
+                    <TextBlock Text="Advanced users" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0" Text="While BCUninstaller can be used as a basic uninstaller, most of its functions are aimed at power users. Proceed with caution!" />
+                    <TextBlock Text="System components" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Applications marked as &quot;system components&quot; are hidden from most of the basic uninstall managers. This tag does NOT mean that the application is a part of Windows, only that its publisher marked it as important." />
+                    <CheckBox x:Name="CheckBoxListSysComp" Content="Show uninstallers marked as &quot;system components&quot;" />
+                    <TextBlock Text="Protected uninstallers" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" Margin="0,6,0,0" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Protected items are marked with the &quot;NoRemove&quot; tag, which means that the publisher doesn't want you to remove them. This tag is often used by large software companies and can sometimes be safely ignored." />
+                    <CheckBox x:Name="CheckBoxListProtected" Content="Show uninstallers marked as &quot;protected&quot;" />
+                    <CheckBox x:Name="CheckBoxDisableProtection" Content="Disable protection of uninstallers marked as &quot;protected&quot;" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A9AA4" Text="This will let you uninstall protected items." />
+                </StackPanel>
+
+                <!-- Page 4: Corrupted uninstallers -->
+                <StackPanel x:Name="PageCorrupted" Spacing="12" IsVisible="False">
+                    <TextBlock Text="Corrupted uninstallers" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                               Text="Over time you may find that some applications will refuse to uninstall, or will just disappear from most of the uninstall managers." />
+                    <TextBlock Text="Corrupted or missing uninstallers" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="In some cases uninstallers can get corrupted, making them impossible to uninstall. BCUninstaller can remove these entries easily using the &quot;Uninstall manually&quot; option." />
+                    <CheckBox x:Name="CheckBoxInvalidTest" Content="Highlight invalid uninstallers" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A9AA4" Text="Invalid uninstallers are marked in grey." />
+                    <TextBlock Text="Unregistered applications" FontSize="16" FontWeight="SemiBold" Foreground="#E8E8EE" Margin="0,6,0,0" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Sometimes whole applications can be left on your drive even after being uninstalled. This can also happen if only the uninstaller is removed." />
+                    <CheckBox x:Name="CheckBoxOrphans" Content="Show unregistered applications in the list" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A9AA4"
+                               Text="Unregistered applications are marked in red. If the original uninstaller isn't found you will have to use the &quot;Uninstall manually&quot; option to remove them." />
+                </StackPanel>
+
+                <!-- Page 5: Network access -->
+                <StackPanel x:Name="PageNetwork" Spacing="10" IsVisible="False">
+                    <TextBlock Text="Network access" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0" Text="BCUninstaller can attempt to connect to the internet for the following reasons:" />
+                    <StackPanel Spacing="3" Margin="8,0,0,0">
+                        <TextBlock Text="● To search for program updates." FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● To upload error reports." FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● To send anonymous usage statistics." FontSize="12.5" Foreground="#B8B8C2" />
+                        <TextBlock Text="● To fetch and upload application ratings." FontSize="12.5" Foreground="#B8B8C2" />
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#9A9AA4"
+                               Text="Every time an error occurs you will be asked if you want to send it. You can check what data is being sent in error and usage reports by inspecting the application source code." />
+                    <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,4">
+                        <StackPanel Spacing="6">
+                            <CheckBox x:Name="CheckBoxUpdateSearch" Content="Automatically look for updates on application start" />
+                            <CheckBox x:Name="CheckBoxSendStats" Content="Automatically send anonymous usage statistics" />
+                            <TextBlock Text="Sending these statistics will help improve BCUninstaller." FontSize="12" Foreground="#9A9AA4" Margin="24,0,0,0" />
+                            <CheckBox x:Name="CheckBoxRatings" Content="Enable user ratings of applications" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Page 6: Finish -->
+                <StackPanel x:Name="Page5" Spacing="12" IsVisible="False">
+                    <TextBlock Text="Setup has been finished" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0"
+                               Text="You can now start using BCUninstaller. If you have any questions or would like to suggest a new feature visit the link below." />
+                    <Button Classes="link" HorizontalAlignment="Left" Click="OnContactClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Classes="glyph" Text="&#xE715;" />
+                            <TextBlock Text="Open the contact form" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#C8C8D0" Margin="0,10,0,0"
+                               Text="You can read detailed change logs and check out more of my software on the homepage." />
+                    <Button Classes="link" HorizontalAlignment="Left" Click="OnHomepageClick">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Classes="glyph" Text="&#xE774;" />
+                            <TextBlock Text="Open the homepage" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
+            <Button x:Name="ExitButton" Grid.Column="0" Padding="12,6" Click="OnExitClick" ToolTip.Tip="Close the setup wizard">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE711;" />
+                    <TextBlock Text="Exit wizard" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="ProgressText" Grid.Column="1" Text="1 / 6" VerticalAlignment="Center" FontSize="12" Foreground="#8C8C96" Margin="6,0" />
+            <Button x:Name="HelpButton" Grid.Column="3" Padding="12,6" Click="OnHelpClick" ToolTip.Tip="Open the help file">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE897;" />
+                    <TextBlock Text="View help" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="MoreButton" Grid.Column="4" Padding="12,6" Click="OnMoreClick" ToolTip.Tip="Open the full settings window">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE713;" />
+                    <TextBlock Text="More settings" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="PrevButton" MinWidth="96" Padding="12,6" Click="OnPrevClick" ToolTip.Tip="Go to the previous page">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock Classes="glyph" Text="&#xE72B;" />
+                        <TextBlock Text="Back" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="NextButton" MinWidth="128" Padding="14,6" Classes="accent" Click="OnNextClick" ToolTip.Tip="Go to the next page">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock x:Name="NextGlyph" Classes="glyph" Text="&#xE72A;" />
+                        <TextBlock x:Name="NextLabel" Text="Continue" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

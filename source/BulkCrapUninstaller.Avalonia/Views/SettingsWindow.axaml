@@ -1,0 +1,208 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BulkCrapUninstaller.Avalonia.Controls"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.SettingsWindow"
+        Title="Bulk Crap Uninstaller Settings" Width="980" Height="740" MinWidth="820" MinHeight="600"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="*,Auto" Margin="18,16,18,14" RowSpacing="12">
+        <TabControl x:Name="Tabs" Grid.Row="0" TabStripPlacement="Left">
+            <!-- General -->
+            <TabItem Header="General">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="General" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                        <TextBlock Text="These options control the application list, filtering and highlighting. Changes apply immediately." FontSize="12.5" Foreground="#9A9AA4" TextWrapping="Wrap" Margin="0,0,0,4" />
+                        <controls:PropertiesSidebarControl x:Name="GeneralSidebar" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Interface -->
+            <TabItem Header="Interface">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Interface" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Language" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="Application language:" VerticalAlignment="Center" FontSize="13" />
+                                    <ComboBox x:Name="LanguageCombo" Width="280" SelectionChanged="OnLanguageChanged" />
+                                </StackPanel>
+                                <TextBlock Text="The application will have to be restarted for the language change to take effect." FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Misc" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxColorblind" Content="Color-blind mode" />
+                                <CheckBox x:Name="CheckBoxDpiaware" Content="Enable DPI-aware interface scaling" />
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+                                    <TextBlock Text="Double clicking in application list" VerticalAlignment="Center" FontSize="13" />
+                                    <ComboBox x:Name="DoubleClickCombo" Width="260" SelectionChanged="OnDoubleClickChanged" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Message boxes" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="Search for junk after uninstalling" VerticalAlignment="Center" FontSize="13" Width="280" />
+                                    <ComboBox x:Name="JunkCombo" Width="200" SelectionChanged="OnJunkComboChanged" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="Create restore point before uninstalling" VerticalAlignment="Center" FontSize="13" Width="280" />
+                                    <ComboBox x:Name="RestoreCombo" Width="200" SelectionChanged="OnRestoreComboChanged" />
+                                </StackPanel>
+                                <CheckBox x:Name="CheckBoxLoud" Content="Ask to remove loud uninstallers from a quiet task" />
+                                <CheckBox x:Name="CheckBoxShowAllBadJunk" Content="Always show junk with low confidence" />
+                                <CheckBox x:Name="CheckBoxNeverFeedback" Content="Never ask for feedback or help" />
+
+                                <TextBlock Text="Backup before leftover removal" FontWeight="SemiBold" FontSize="13" Foreground="#D6D6DE" Margin="0,8,0,0" />
+                                <RadioButton x:Name="RadioBackupAsk" GroupName="BackupMode" Content="Always ask to create" Checked="OnBackupRadioChanged" />
+                                <RadioButton x:Name="RadioBackupNever" GroupName="BackupMode" Content="Never ask to create" Checked="OnBackupRadioChanged" />
+                                <RadioButton x:Name="RadioBackupAuto" GroupName="BackupMode" Content="Create automatically in directory:" Checked="OnBackupRadioChanged" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="26,0,0,0">
+                                    <TextBox x:Name="BackupDirectoryBox" IsEnabled="False" Watermark="Backup directory" LostFocus="OnBackupDirLostFocus" />
+                                    <Button x:Name="BackupBrowseButton" Grid.Column="1" Content="Browse..." IsEnabled="False" Click="OnBackupBrowseClick" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Uninstallation -->
+            <TabItem Header="Uninstallation">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Uninstallation" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                        <controls:UninstallationSettingsControl x:Name="UninstallationSettings" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Detection -->
+            <TabItem Header="Detection">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Detection" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Search for applications in..." FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxScanRegistry" Content="Registry (recommended to leave enabled)" />
+                                <CheckBox x:Name="CheckBoxScanDrives" Content="Drives (detects unregistered apps)" />
+                                <CheckBox x:Name="CheckBoxPreDefined" Content="Based on pre-defined rules" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Application stores to scan" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxChoco" Content="Chocolatey" />
+                                <CheckBox x:Name="CheckBoxScoop" Content="Scoop" />
+                                <CheckBox x:Name="CheckBoxOculus" Content="Oculus Store" />
+                                <CheckBox x:Name="CheckBoxScanSteam" Content="Steam" />
+                                <CheckBox x:Name="CheckBoxScanStoreApps" Content="Windows Store Apps" />
+                                <CheckBox x:Name="CheckBoxScanWinFeatures" Content="Windows Features" />
+                                <TextBlock Text="Detection of Windows Features uses WMI, and can be slow or even fail on some systems (usually indicating system corruption)." FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap" Margin="24,0,0,4" />
+                                <CheckBox x:Name="CheckBoxScanWinUpdates" Content="Windows Update" />
+                                <TextBlock Text="Detection of Windows Updates uses WUA, which is slow. It can take a couple of minutes to complete." FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap" Margin="24,0,0,4" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- External tools -->
+            <TabItem Header="External tools">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="External tools" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <CheckBox x:Name="CheckBoxEnableExternal" Content="Enable execution of external applications" Checked="OnExternalEnableChanged" Unchecked="OnExternalEnableChanged" />
+                                <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                                           Text="You can specify commands that will run before and after uninstallation. One line equals to one command and will be executed separately (e.g. to run a cleanup tool)." />
+                                <StackPanel x:Name="ExternalContent" Spacing="10" Margin="0,6,0,0">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Command line before uninstallation starts" FontSize="12.5" Foreground="#C8C8D0" />
+                                        <TextBox x:Name="PreUninstallBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="110" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Command line after uninstallation ends" FontSize="12.5" Foreground="#C8C8D0" />
+                                        <TextBox x:Name="PostUninstallBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="110" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Folders -->
+            <TabItem Header="Folders">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Folders" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Program installation folders" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                                           Text="You can specify custom folders you install your applications into (e.g. D:\Applications). One folder per line. Those folders will be scanned for unregistered applications." />
+                                <TextBox x:Name="ProgramFoldersBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="130" />
+                                <CheckBox x:Name="CheckBoxAutoDetectFolders" Content="Try to detect custom installation folders automatically" />
+                                <CheckBox x:Name="CheckBoxRemovable" Content="Scan removable drives" Margin="24,0,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Miscellaneous -->
+            <TabItem Header="Miscellaneous">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" Padding="18,4,10,4">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Miscellaneous" FontSize="22" FontWeight="SemiBold" Foreground="#F3F3F3" />
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Caching" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxCacheCerts" Content="Cache application certificate scan results" />
+                                <CheckBox x:Name="CheckBoxCacheInfo" Content="Cache collected missing information" />
+                                <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                                           Text="Caching can greatly reduce searching times, but if an application is modified BCU might not notice the changes (e.g. size). NOTE: To take effect these settings might require BCU to restart." />
+                                <Button x:Name="ClearCachesButton" Content="Clear caches" Click="OnClearCachesClick" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Startup" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxAutoLoad" Content="Automatically load Uninstall List named &quot;Default.bcul&quot; on start" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Network" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                                <CheckBox x:Name="CheckBoxUpdateSearch" Content="Search for updates on startup" />
+                                <CheckBox x:Name="CheckBoxSendStats" Content="Send anonymous usage statistics" />
+                                <CheckBox x:Name="CheckBoxRatings" Content="Enable user ratings of applications" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="RestartHint" VerticalAlignment="Center" FontSize="12" Foreground="#FFC83D" Text="" />
+            <Button Grid.Column="1" x:Name="CloseButton" Content="Close" MinWidth="110" Classes="accent" Click="OnCloseClick" />
+        </Grid>
+    </Grid>
+</Window>

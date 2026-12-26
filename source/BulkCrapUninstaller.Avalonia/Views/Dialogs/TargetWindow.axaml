@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.TargetWindow"
+        Title="Target an application" Width="860" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <StackPanel Margin="24,20,24,18" Spacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Target an application" FontSize="21" FontWeight="SemiBold" Foreground="#F3F3F3" />
+            <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#B8B8C2"
+                       Text="Find and uninstall an application based on one of its windows, shortcuts, or its install location or .exe files." />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Border Grid.Column="0" Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Select using a window" FontWeight="SemiBold" FontSize="14" Foreground="#D6D6DE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Click the button below, then click on the window of the application you want to uninstall. Press the right mouse button or Escape to cancel picking." />
+                    <Button x:Name="PickWindowButton" Content="Pick window under cursor" HorizontalAlignment="Left" Click="OnPickWindowClick" Classes="accent" />
+                    <TextBlock x:Name="PickStatusText" FontSize="12" Foreground="#FFC83D" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Select using install folder or program files" FontWeight="SemiBold" FontSize="14" Foreground="#D6D6DE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="Note: Make sure that any files you select are inside of the application's installation directory. You can select a directory that contains multiple applications." />
+                    <Button x:Name="PickFileButton" Content="Link or application's file..." HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnPickFileClick" />
+                    <Button x:Name="PickFolderButton" Content="Install directory..." HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnPickFolderClick" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Button Content="Cancel" MinWidth="100" HorizontalAlignment="Right" Click="OnCancelClick" />
+    </StackPanel>
+</Window>

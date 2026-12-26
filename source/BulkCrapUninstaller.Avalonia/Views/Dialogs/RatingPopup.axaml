@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.RatingPopup"
+        Width="440" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#FF202024">
+    <StackPanel Margin="24" Spacing="10">
+        <TextBlock Text="Share your rating with other users" FontSize="17" FontWeight="SemiBold" />
+        <TextBlock x:Name="TitleText" FontSize="14" Foreground="#4CC2FF" TextWrapping="Wrap" />
+        <StackPanel Spacing="8" Margin="0,12,0,0">
+            <Button x:Name="GoodButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnGoodClick" Classes="accent">Useful | Good quality</Button>
+            <Button x:Name="NeutralButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnNeutralClick">Questionable | Bad quality</Button>
+            <Button x:Name="BadButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnBadClick">Junk | Potentially dangerous</Button>
+        </StackPanel>
+        <Button Content="Cancel" HorizontalAlignment="Right" MinWidth="96" Margin="0,10,0,0" Click="OnCancelClick" />
+    </StackPanel>
+</Window>
