@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.JunkRemoveWindow"
+        Title="Leftover removal - Bulk Crap Uninstaller" Width="1060" Height="680" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="22,18,22,16" RowSpacing="10">
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Leftover removal" FontSize="20" FontWeight="SemiBold" Foreground="#F3F3F3" />
+            <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2" LineHeight="18"
+                       Text="Following items seem to have been left behind by their uninstallers. Some uninstallers might fail to remove parts of the application, resulting in drive capacity cost. That being said, most of these items are likely to be application settings, which take up little space and are harmless." />
+        </StackPanel>
+
+        <!-- Confidence info + controls -->
+        <Border Grid.Row="1" Background="#232327" BorderBrush="#34343B" BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                <TextBlock Grid.Row="0" Text="Confidence rating" FontSize="12.5" FontWeight="SemiBold" Foreground="#D6D6DE" />
+                <TextBlock Grid.Row="1" TextWrapping="Wrap" FontSize="12" Foreground="#A8A8B2" LineHeight="17"
+                           Text="Detection of these leftovers is a complex process that can make mistakes. Because of this, all items are given a confidence rating and the final decision is left to the user. Items with good and very good confidence are usually safe to remove, but you still should double check them." />
+                <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+                    <ComboBox x:Name="ConfidenceCombo" Grid.Column="0" Width="230" SelectionChanged="OnConfidenceSelectionChanged" />
+                    <CheckBox x:Name="HideLowConfidenceCheck" Grid.Column="1" Content="Hide items with bad confidence" IsCheckedChanged="OnHideLowConfidenceChanged" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Junk list -->
+        <Border Grid.Row="2" Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="40,120,*,220" ColumnSpacing="6" Margin="12,8,12,6">
+                    <TextBlock Grid.Column="1" Text="Confidence" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="2" Text="Item path" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="3" Text="Uninstaller Name" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                </Grid>
+                <ListBox Grid.Row="1" x:Name="JunkList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4"
+                         SelectionMode="Single" DoubleTapped="OnJunkDoubleTapped" KeyDown="OnJunkKeyDown">
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="OpenMenuItem" Header="Open" Click="OnOpenClick" />
+                            <MenuItem x:Name="CopyMenuItem" Header="Copy to clipboard" Click="OnCopyClick" />
+                            <Separator />
+                            <MenuItem x:Name="DetailsMenuItem" Header="Details" Click="OnDetailsClick" />
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="40,120,*,220" ColumnSpacing="6" Margin="4,3">
+                                <CheckBox Grid.Column="0" IsChecked="{Binding IsChecked, Mode=TwoWay}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding ConfidenceText}" Foreground="{Binding ConfidenceBrush}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding PathText}" ToolTip.Tip="{Binding PathText}" FontSize="12.5" Foreground="#E4E4EA" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="3" Text="{Binding UninstallerText}" FontSize="12" Foreground="#A8A8B2" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <Button x:Name="ExportButton" Grid.Column="0" MinWidth="104" Padding="12,6" Click="OnExportClick" ToolTip.Tip="Export the visible junk items to a text file">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE896;" />
+                    <TextBlock Text="Export..." VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <TextBlock x:Name="SelectionSummary" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="#9A9AA4" HorizontalAlignment="Right" Margin="0,0,8,0" />
+            <Button x:Name="CancelButton" Grid.Column="2" MinWidth="100" Padding="12,6" Click="OnCancelClick" ToolTip.Tip="Cancel leftover removal">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE711;" />
+                    <TextBlock Text="Cancel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="AcceptButton" Grid.Column="3" MinWidth="140" Padding="14,6" Classes="accent" Click="OnAcceptClick" ToolTip.Tip="Delete the selected leftover items">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock Classes="glyph" Text="&#xE74D;" />
+                    <TextBlock Text="Delete selected" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

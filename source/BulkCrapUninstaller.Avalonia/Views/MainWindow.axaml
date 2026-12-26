@@ -1,0 +1,323 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:BulkCrapUninstaller.Avalonia.Controls"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.MainWindow"
+        Title="Bulk Crap Uninstaller" Width="1440" Height="860" MinWidth="1020" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Background="#FF1A1A1D" Icon="/Assets/logo.ico">
+
+
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*">
+        <!-- ============================ Menu bar ============================ -->
+        <Border Grid.Row="0" Background="#202024" BorderBrush="#2E2E35" BorderThickness="0,0,0,1">
+            <Menu x:Name="MainMenu" Background="Transparent" Padding="6,2">
+                <MenuItem x:Name="FileMenuItem" Header="_File" SubmenuOpened="OnFileMenuOpened">
+                    <MenuItem x:Name="ReloadMenuItem" Header="_Reload uninstallers" InputGesture="F5" Click="OnReloadClick" />
+                    <Separator />
+                    <MenuItem Header="_Open Uninstall List..." InputGesture="Ctrl+O" Click="OnOpenUninstallListClick" />
+                    <Separator />
+                    <MenuItem x:Name="ExportSelectedMenuItem" Header="_Export data of selected uninstallers..." Click="OnExportSelectedClick" />
+                    <MenuItem x:Name="ExportBatchMenuItem" Header="Export to a batch uninstall script..." Click="OnExportBatchScriptClick" />
+                    <MenuItem x:Name="ExportStoreAppsMenuItem" Header="Create PowerShell remove script for Store Apps..." Click="OnExportStoreAppsScriptClick" />
+                    <Separator />
+                    <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="ViewMenuItem" Header="_View" SubmenuOpened="OnViewMenuOpened">
+                    <MenuItem x:Name="ShowLegendMenuItem" Header="Show color legend" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="UninstallerListShowLegend" />
+                    <MenuItem x:Name="ShowToolbarMenuItem" Header="Show _toolbar" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="ToolbarsShowToolbar" />
+                    <MenuItem x:Name="ShowTreemapMenuItem" Header="Show tree_map" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="ShowTreeMap" />
+                    <MenuItem x:Name="ShowSettingsSidebarMenuItem" Header="Show _settings sidebar" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="ToolbarsShowSettings" />
+                    <MenuItem x:Name="ShowStatusbarMenuItem" Header="Show status _bar" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="ToolbarsShowStatusbar" />
+                    <Separator />
+                    <MenuItem x:Name="UseSystemThemeMenuItem" Header="_Use system theme" ToggleType="CheckBox" Click="OnToggleViewSettingClick" Tag="WindowUseSystemTheme" />
+                    <Separator />
+                    <MenuItem Header="Auto-resize all columns" Click="OnAutoResizeColumnsClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="QuickFiltersMenuItem" Header="_Quick filters" SubmenuOpened="OnQuickFiltersMenuOpened">
+                    <MenuItem Header="_Default filters" Click="OnQuickFilterDefaultClick" />
+                    <MenuItem Header="Only _basic applications" Click="OnQuickFilterBasicClick" />
+                    <MenuItem Header="Only system components" Click="OnQuickFilterSystemComponentsClick" />
+                    <MenuItem Header="_Everything" Click="OnQuickFilterEverythingClick" />
+                    <Separator />
+                    <MenuItem Header="Only started automatically" Click="OnQuickFilterAutoStartClick" />
+                    <MenuItem Header="Only web browsers" Click="OnQuickFilterWebBrowsersClick" />
+                    <Separator />
+                    <MenuItem x:Name="QuickFilterTweaksItem" Header="View Tweaks" Click="OnQuickFilterTweaksClick" />
+                    <MenuItem x:Name="QuickFilterUnregisteredItem" Header="View Unregistered" Click="OnQuickFilterUnregisteredClick" />
+                    <MenuItem x:Name="QuickFilterUpdatesItem" Header="View Updates" Click="OnQuickFilterUpdatesClick" />
+                    <MenuItem x:Name="QuickFilterInvalidItem" Header="View Invalid" Click="OnQuickFilterInvalidClick" />
+                    <MenuItem x:Name="QuickFilterWinFeaturesItem" Header="View Windows Features" Click="OnQuickFilterWinFeaturesClick" />
+                    <MenuItem x:Name="QuickFilterStoreAppsItem" Header="View Windows Store Apps" Click="OnQuickFilterStoreAppsClick" />
+                    <Separator />
+                    <MenuItem Header="Search..." InputGesture="Ctrl+F" Click="OnSearchMenuClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="BasicOperationsMenuItem" Header="_Basic operations" SubmenuOpened="OnBasicOperationsMenuOpened">
+                    <MenuItem x:Name="UninstallMenuItem" Header="_Uninstall" InputGesture="Delete" Click="OnUninstallClick" />
+                    <MenuItem x:Name="QuietUninstallMenuItem" Header="Uninstall _quietly" InputGesture="Ctrl+Delete" Click="OnQuietUninstallClick" />
+                    <MenuItem x:Name="ModifyMenuItem" Header="Modify" Click="OnModifyClick" />
+                    <Separator />
+                    <MenuItem Header="_Copy to Clipboard...">
+                        <MenuItem Header="Advanced..." Click="OnOpenAdvancedClipboardCopyClick" />
+                        <Separator />
+                        <MenuItem Header="_Full information" InputGesture="Ctrl+C" Click="OnClipboardCopyFullInfoClick" />
+                        <MenuItem Header="Program name" Click="OnClipboardCopyProgramNameClick" />
+                        <MenuItem Header="Product code / GUID" Click="OnClipboardCopyGuidsClick" />
+                        <MenuItem Header="Full registry path" Click="OnClipboardCopyRegistryPathClick" />
+                        <MenuItem Header="Uninstall string" Click="OnClipboardCopyUninstallStringClick" />
+                    </MenuItem>
+                    <MenuItem Header="Open in _explorer...">
+                        <MenuItem Header="_Install location" Click="OnOpenInstallLocationClick" />
+                        <MenuItem Header="_Uninstaller location" Click="OnOpenUninstallerLocationClick" />
+                        <MenuItem Header="_Source location" Click="OnOpenInstallationSourceClick" />
+                    </MenuItem>
+                    <MenuItem Header="Open _Web Page" Click="OnOpenAssociatedWebPageClick" />
+                    <MenuItem Header="_Search online">
+                        <MenuItem Header="Google" Click="OnSearchGoogleClick" />
+                        <MenuItem Header="AlternativeTo" Click="OnSearchAlternativeToClick" />
+                        <MenuItem Header="Slant.co" Click="OnSearchSlantCoClick" />
+                        <Separator />
+                        <MenuItem Header="FossHub.com" Click="OnSearchFossHubClick" />
+                        <MenuItem Header="SourceForge.net" Click="OnSearchSourceForgeClick" />
+                        <MenuItem Header="GitHub.com" Click="OnSearchGithubClick" />
+                        <MenuItem Header="FileHippo.com" Click="OnSearchFileHippoClick" />
+                    </MenuItem>
+                    <MenuItem Header="Rate..." Click="OnRateClick" />
+                    <Separator />
+                    <MenuItem x:Name="ShowPropertiesMenuItem" Header="Show _properties" InputGesture="Enter" Click="OnPropertiesClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="AdvancedOperationsMenuItem" Header="_Advanced operations" SubmenuOpened="OnAdvancedOperationsMenuOpened">
+                    <MenuItem x:Name="ManualUninstallMenuItem" Header="Uninstall _manually" InputGesture="Ctrl+Shift+Delete" Click="OnManualUninstallClick" />
+                    <MenuItem x:Name="MsiUninstallMenuItem" Header="_Uninstall using MsiExec">
+                        <MenuItem Header="_Install or configure (/I)" Click="OnMsiInstallClick" />
+                        <MenuItem Header="_Uninstall (/X)" Click="OnMsiUninstallClick" />
+                        <MenuItem Header="_Quiet uninstall (/X /qb)" Click="OnMsiQuietUninstallClick" />
+                    </MenuItem>
+                    <Separator />
+                    <MenuItem x:Name="RenameMenuItem" Header="_Rename..." InputGesture="F2" Click="OnRenameClick" />
+                    <MenuItem x:Name="DisableAutostartMenuItem" Header="Disable autostart" Click="OnDisableAutostartClick" />
+                    <MenuItem x:Name="DeleteRegistryMenuItem" Header="_Delete registry key" Click="OnDeleteRegistryEntriesClick" />
+                    <Separator />
+                    <MenuItem x:Name="CreateBackupMenuItem" Header="Create _backup..." InputGesture="Ctrl+B" Click="OnCreateRegistryBackupClick" />
+                    <MenuItem x:Name="OpenRegeditMenuItem" Header="_Open key in Regedit" InputGesture="Ctrl+R" Click="OnOpenInRegeditClick" />
+                    <Separator />
+                    <MenuItem x:Name="TakeOwnershipMenuItem" Header="Take ownership" />
+                </MenuItem>
+
+                <MenuItem x:Name="ToolsMenuItem" Header="_Tools" SubmenuOpened="OnToolsMenuOpened">
+                    <MenuItem Header="Open Startup Manager" Click="OnOpenStartupManagerClick" />
+                    <Separator />
+                    <MenuItem Header="_Clean up &quot;Program Files&quot; folders..." Click="OnCleanUpProgramFilesClick" />
+                    <MenuItem Header="Uninstall by window, directory, or file..." Click="OnTargetClick" />
+                    <MenuItem Header="Uninstall from directory..." Click="OnUninstallFromDirectoryClick" />
+                    <Separator />
+                    <MenuItem Header="Troubleshoot uninstallation problems..." Click="OnTroubleshootUninstallClick" />
+                    <MenuItem Header="Start Disk Cleanup" Click="OnStartDiskCleanupClick" />
+                    <MenuItem x:Name="InstallNet35MenuItem" Header="Install .NET v3.5 (add feature)" Click="OnTryToInstallNet35Click" />
+                    <MenuItem x:Name="CreateRestorePointMenuItem" Header="Create a new restore point" Click="OnCreateRestorePointClick" />
+                    <Separator />
+                    <MenuItem Header="Open &quot;_Programs and Features&quot;" Click="OnOpenProgramsAndFeaturesClick" />
+                    <MenuItem Header="Open &quot;System Recovery&quot;" Click="OnOpenSystemRecoveryClick" />
+                    <Separator />
+                    <MenuItem Header="_Settings" InputGesture="Ctrl+P" Click="OnSettingsClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="HelpMenuItem" Header="_Help" SubmenuOpened="OnHelpMenuOpened">
+                    <MenuItem Header="Open _help" Click="OnHelpClick" />
+                    <MenuItem Header="Start setup wizard" Click="OnStartSetupWizardClick" />
+                    <Separator />
+                    <MenuItem Header="Check for updates" Click="OnCheckForUpdatesClick" />
+                    <MenuItem Header="Submit feedback..." Click="OnSubmitFeedbackClick" />
+                    <Separator />
+                    <MenuItem Header="Reset settings" Click="OnResetSettingsClick" />
+                    <MenuItem x:Name="UninstallBcuMenuItem" Header="Uninstall BCUninstaller" Click="OnUninstallBcuClick" />
+                    <Separator />
+                    <MenuItem Header="_About" Click="OnAboutClick" />
+                </MenuItem>
+
+                <MenuItem x:Name="DebugMenuItem" Header="Open _debug window" Click="OnOpenDebugWindowClick" />
+            </Menu>
+        </Border>
+
+        <!-- ============================ Body ============================ -->
+        <Grid x:Name="BodyGrid" Grid.Row="1" ColumnDefinitions="Auto,*">
+            <!-- Sidebar -->
+            <Border x:Name="Sidebar" Grid.Column="0" Width="272" Background="#212125" BorderBrush="#2E2E35" BorderThickness="0,0,1,0">
+                <Grid RowDefinitions="*,Auto">
+                    <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled" Padding="12,12,8,6">
+                        <StackPanel Spacing="10">
+                            <StackPanel x:Name="BasicSidebarPanel" Spacing="10">
+                                <TextBlock Text="SEARCH" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" Margin="2,0,0,0" />
+                                <controls:FilterEditorControl x:Name="FilterEditor" />
+                                <Button x:Name="AdvancedFilteringButton" Content="Advanced filtering" HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center" Click="OnAdvancedFilteringClick" />
+                                <Border Height="1" Background="#2E2E35" Margin="0,2" />
+                                <controls:PropertiesSidebarControl x:Name="PropertiesSidebar" />
+                            </StackPanel>
+
+                            <controls:UninstallListEditorControl x:Name="ListEditor" IsVisible="False" />
+
+                            <controls:ColorLegendControl x:Name="SidebarLegend" IsVisible="False" Margin="0,6,4,0" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Border Grid.Row="1" Padding="14,8,14,12">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="BCUninstaller" FontSize="16" FontWeight="SemiBold" Foreground="#4CC2FF" />
+                            <TextBlock x:Name="BrandVersionText" FontSize="11" Foreground="#6E6E78" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Main area -->
+            <Grid x:Name="MainAreaGrid" Grid.Column="1" RowDefinitions="Auto,*,Auto">
+                <!-- Toolbar -->
+                <Border x:Name="ToolbarBorder" Grid.Row="0" Background="#232327" BorderBrush="#2E2E35" BorderThickness="0,0,0,1" Padding="8,6">
+                    <WrapPanel Orientation="Horizontal">
+                        <Button Classes="toolButton" Click="OnReloadClick" ToolTip.Tip="Reload uninstallers (F5)">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE72C;" />
+                                <TextBlock Text="Reload" />
+                            </StackPanel>
+                        </Button>
+                        <Border Classes="toolSep" />
+                        <Button Classes="toolButton" Click="OnSelectAllClick" ToolTip.Tip="Select all visible applications">Select all</Button>
+                        <Button Classes="toolButton" Click="OnSelectNoneClick" ToolTip.Tip="Deselect all visible applications">Deselect all</Button>
+                        <Button Classes="toolButton" Click="OnSelectInvertClick" ToolTip.Tip="Invert selection of visible applications">Invert selection</Button>
+                        <Border Classes="toolSep" />
+                        <Button Classes="toolButton" Click="OnTargetClick" ToolTip.Tip="Uninstall by window, directory, or file...">Uninstall by window, directory, or file...</Button>
+                        <Border Classes="toolSep" />
+                        <Button x:Name="UninstallButton" Classes="toolButton accentTool" Click="OnUninstallClick" ToolTip.Tip="Uninstall (Delete)">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE74D;" />
+                                <TextBlock Text="Uninstall" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="QuietUninstallButton" Classes="toolButton" Click="OnQuietUninstallClick" ToolTip.Tip="Uninstall quietly (Ctrl+Delete)">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE945;" />
+                                <TextBlock Text="Uninstall quietly" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ModifyButton" Classes="toolButton" Click="OnModifyClick" ToolTip.Tip="Modify (MSI)">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE70F;" />
+                                <TextBlock Text="Modify" />
+                            </StackPanel>
+                        </Button>
+                        <Border Classes="toolSep" />
+                        <Button x:Name="PropertiesButton" Classes="toolButton" Click="OnPropertiesClick" ToolTip.Tip="Properties (Enter)">Properties</Button>
+                        <Border Classes="toolSep" />
+                        <Button Classes="toolButton" Click="OnSettingsClick" ToolTip.Tip="Settings (Ctrl+P)">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE713;" />
+                                <TextBlock Text="Settings" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="toolButton" Click="OnHelpClick" ToolTip.Tip="Help">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Classes="glyph" Text="&#xE897;" />
+                                <TextBlock Text="Help" />
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Border>
+
+                <!-- Content: table + treemap + overlays -->
+                <Grid x:Name="ContentHostGrid" Grid.Row="1">
+                    <Grid x:Name="TableAndMapGrid" RowDefinitions="*,Auto">
+                                                <controls:UninstallerTableView Grid.Row="0" x:Name="TableView">
+                            <controls:UninstallerTableView.RowsContextMenu>
+                                    <ContextMenu x:Name="ListContextMenu" Opening="OnListContextMenuOpening">
+                                        <MenuItem x:Name="CtxUninstallItem" Header="Uninstall" Click="OnUninstallClick" />
+                                        <MenuItem x:Name="CtxQuietUninstallItem" Header="Uninstall quietly" Click="OnQuietUninstallClick" />
+                                        <MenuItem x:Name="CtxManualUninstallItem" Header="Uninstall manually" Click="OnManualUninstallClick" />
+                                        <MenuItem x:Name="CtxMsiItem" Header="Uninstall using MsiExec...">
+                                            <MenuItem Header="Install or configure (/I)" Click="OnMsiInstallClick" />
+                                            <MenuItem Header="Uninstall (/X)" Click="OnMsiUninstallClick" />
+                                            <MenuItem Header="Quiet uninstall (/X /qb)" Click="OnMsiQuietUninstallClick" />
+                                        </MenuItem>
+                                        <Separator x:Name="CtxFilterSeparator" />
+                                        <MenuItem x:Name="CtxExcludeItem" Header="Exclude" Click="OnExcludeClick" />
+                                        <MenuItem x:Name="CtxIncludeItem" Header="Include" Click="OnIncludeClick" />
+                                        <Separator />
+                                        <MenuItem x:Name="CtxRunItem" Header="Run..." />
+                                        <Separator />
+                                        <MenuItem Header="Copy to Clipboard...">
+                                            <MenuItem Header="Advanced..." Click="OnOpenAdvancedClipboardCopyClick" />
+                                            <Separator />
+                                            <MenuItem x:Name="CtxCopyFullInfoItem" Header="Full information" Click="OnClipboardCopyFullInfoClick" />
+                                            <MenuItem Header="Program name" Click="OnClipboardCopyProgramNameClick" />
+                                            <MenuItem x:Name="CtxCopyGuidItem" Header="Product code / GUID" Click="OnClipboardCopyGuidsClick" />
+                                            <MenuItem Header="Full registry path" Click="OnClipboardCopyRegistryPathClick" />
+                                            <MenuItem x:Name="CtxCopyUninstallStringItem" Header="Uninstall string" Click="OnClipboardCopyUninstallStringClick" />
+                                        </MenuItem>
+                                        <MenuItem x:Name="CtxDeleteRegistryItem" Header="Delete registry entry" Click="OnDeleteRegistryEntriesClick" />
+                                        <MenuItem x:Name="CtxRenameItem" Header="Rename..." Click="OnRenameClick" />
+                                        <Separator />
+                                        <MenuItem x:Name="CtxOpenExplorerItem" Header="Open in explorer...">
+                                            <MenuItem x:Name="CtxOpenInstallLocationItem" Header="Install location" Click="OnOpenInstallLocationClick" />
+                                            <MenuItem x:Name="CtxOpenUninstallerLocationItem" Header="Uninstaller location" Click="OnOpenUninstallerLocationClick" />
+                                            <MenuItem x:Name="CtxOpenSourceLocationItem" Header="Source location" Click="OnOpenInstallationSourceClick" />
+                                        </MenuItem>
+                                        <MenuItem x:Name="CtxOpenWebPageItem" Header="Open Web Page" Click="OnOpenAssociatedWebPageClick" />
+                                        <MenuItem x:Name="CtxSearchOnlineItem" Header="Search online">
+                                            <MenuItem Header="Google" Click="OnSearchGoogleClick" />
+                                            <MenuItem Header="AlternativeTo.net" Click="OnSearchAlternativeToClick" />
+                                            <MenuItem Header="Slant.co" Click="OnSearchSlantCoClick" />
+                                            <Separator />
+                                            <MenuItem Header="FossHub.com" Click="OnSearchFossHubClick" />
+                                            <MenuItem Header="SourceForge.net" Click="OnSearchSourceForgeClick" />
+                                            <MenuItem Header="GitHub.com" Click="OnSearchGithubClick" />
+                                            <MenuItem Header="FileHippo.com" Click="OnSearchFileHippoClick" />
+                                        </MenuItem>
+                                        <MenuItem x:Name="CtxRateItem" Header="Rate..." Click="OnRateClick" />
+                                        <Separator />
+                                        <MenuItem Header="Edit custom note..." Click="OnEditCustomNoteClick" />
+                                        <MenuItem x:Name="CtxPropertiesItem" Header="Properties" Click="OnPropertiesClick" />
+                                    </ContextMenu>
+                            </controls:UninstallerTableView.RowsContextMenu>
+                        </controls:UninstallerTableView>
+
+                        <!-- Compact legend overlay, shown only when the settings sidebar is hidden. Drag it to move it anywhere over the list. -->
+                        <Canvas x:Name="FloatingLegendCanvas" Grid.Row="0" ClipToBounds="True">
+                            <controls:ColorLegendControl x:Name="FloatingLegend" Canvas.Left="0" Canvas.Top="0" IsVisible="False" />
+                        </Canvas>
+
+                        <Border Grid.Row="1" x:Name="TreeMapPanel" Height="156" Background="#18181B" BorderBrush="#2E2E35" BorderThickness="0,1,0,0">
+                            <Grid RowDefinitions="Auto,*">
+                                <Grid Margin="12,4,8,0" ColumnDefinitions="Auto,*,Auto">
+                                    <TextBlock Text="STORAGE MAP" FontSize="10.5" FontWeight="SemiBold" Foreground="#8C8C96" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="TreeMapHint" Grid.Column="1" FontSize="11" Foreground="#6E6E78" Margin="10,0,0,0" VerticalAlignment="Center"
+                                               Text="Tile area is proportional to estimated size. Click to select, right-click for actions." TextTrimming="CharacterEllipsis" />
+                                    <Button Grid.Column="2" Classes="iconButton" Content="✕" ToolTip.Tip="Hide treemap" Click="OnCloseTreeMapClick" />
+                                </Grid>
+                                <controls:TreeMapControl Grid.Row="1" x:Name="TreeMap" Margin="6,2,6,6" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Busy overlay -->
+                    <Border x:Name="BusyOverlay" IsVisible="False" Background="#99000000">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+                            <TextBlock Text="Loading uninstallers..." FontSize="16" Foreground="#F3F3F3" HorizontalAlignment="Center" />
+                            <ProgressBar x:Name="BusyProgress" IsIndeterminate="False" Width="240" Height="4" />
+                        </StackPanel>
+                    </Border>
+
+               </Grid>
+
+                <!-- Status bar -->
+                <Border x:Name="StatusBar" Grid.Row="2" Background="#202024" BorderBrush="#2E2E35" BorderThickness="0,1,0,0" Padding="12,4">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="18">
+                        <TextBlock x:Name="StatusText" FontSize="12" Foreground="#B4B4BE" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Ready" />
+                        <TextBlock x:Name="SizeText" Grid.Column="1" FontSize="12" Foreground="#B4B4BE" VerticalAlignment="Center" />
+                        <TextBlock x:Name="TotalText" Grid.Column="2" FontSize="12" Foreground="#E4E4EA" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.StartupManagerWindow"
+        Title="Startup Manager" Width="1100" Height="660" MinWidth="820" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20,16,20,14" RowSpacing="10">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <StackPanel Spacing="3">
+                <TextBlock Text="Startup Manager" FontSize="20" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                <TextBlock Text="List of commands that can be executed automatically without user intervention" FontSize="12.5" Foreground="#9A9AA4" />
+            </StackPanel>
+            <ComboBox x:Name="FilterCombo" Grid.Column="1" Width="190" VerticalAlignment="Center" SelectionChanged="OnFilterChanged">
+                <ComboBoxItem Content="All" IsSelected="True" />
+                <ComboBoxItem Content="Startup" />
+                <ComboBoxItem Content="Task" />
+                <ComboBoxItem Content="Browser Helper" />
+                <ComboBoxItem Content="Service" />
+            </ComboBox>
+            <Button x:Name="RefreshButton" Grid.Column="2" Content="Refresh" MinWidth="90" VerticalAlignment="Center" Click="OnRefreshClick" />
+        </Grid>
+
+        <!-- Table -->
+        <Border Grid.Row="2" Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="240,170,170,*,70" ColumnSpacing="6" Margin="12,8,12,6">
+                    <TextBlock Text="Program name" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="1" Text="Publisher" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="2" Text="Location" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="3" Text="Command" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    <TextBlock Grid.Column="4" Text="Enabled" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                </Grid>
+                <ListBox Grid.Row="1" x:Name="EntriesList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4"
+                         SelectionMode="Multiple" SelectionChanged="OnSelectionChanged" DoubleTapped="OnEntriesDoubleTapped"
+                         KeyDown="OnEntriesKeyDown">
+                    <ListBox.ContextMenu>
+                        <ContextMenu Opening="OnMenuOpening">
+                            <MenuItem x:Name="EnabledItem" Header="Enabled" ToggleType="CheckBox" Click="OnToggleEnabledClick" />
+                            <MenuItem x:Name="RunForAllUsersItem" Header="Run for all users" ToggleType="CheckBox" Click="OnToggleAllUsersClick" />
+                            <MenuItem x:Name="MoveToRegistryItem" Header="Move to registry" Click="OnMoveToRegistryClick" />
+                            <Separator />
+                            <MenuItem x:Name="OpenFileLocationItem" Header="Open executable location" Click="OnOpenFileLocationClick" />
+                            <MenuItem x:Name="OpenLinkLocationItem" Header="Open link location" Click="OnOpenLinkLocationClick" />
+                            <MenuItem x:Name="RunCommandItem" Header="Run command" Click="OnRunCommandClick" />
+                            <Separator />
+                            <MenuItem x:Name="CopyItem" Header="Copy to clipboard" Click="OnCopyClick" />
+                            <MenuItem x:Name="BackupItem" Header="Create backup..." Click="OnBackupClick" />
+                            <Separator />
+                            <MenuItem x:Name="DeleteItem" Header="Delete" Click="OnDeleteClick" />
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="240,170,170,*,70" ColumnSpacing="6" Margin="4,2">
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                    <Image Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding ProgramName}" FontSize="13" Foreground="{Binding TextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Company}" FontSize="12.5" Foreground="{Binding DetailBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2" Text="{Binding Location}" FontSize="12.5" Foreground="{Binding DetailBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="3" Text="{Binding Command}" ToolTip.Tip="{Binding Command}" FontSize="12.5" Foreground="{Binding DetailBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="4" Text="{Binding EnabledText}" FontSize="12.5" Foreground="{Binding EnabledBrush}" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <Button x:Name="ExportButton" Grid.Column="0" Content="Export..." MinWidth="96" IsEnabled="False" Click="OnExportClick" />
+            <Button x:Name="CloseButton" Grid.Column="2" Content="Close" MinWidth="110" Classes="accent" Click="OnCloseClick" />
+        </Grid>
+    </Grid>
+</Window>

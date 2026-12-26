@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.FeedbackBox"
+        Title="Send feedback" Width="660" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="700">
+        <StackPanel Margin="26,22,26,20" Spacing="10">
+            <TextBlock Text="Thank you for using BCUninstaller!" FontSize="21" FontWeight="SemiBold" Foreground="#F3F3F3" />
+            <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#B8B8C2"
+                       Text="If you found this free open-source tool useful, please consider spending a minute to help out! Tell your friends about it, share it on social media, or leave a rating." />
+            <WrapPanel Orientation="Horizontal">
+                <Button Content="Send feedback" Click="OnSendFeedbackClick" Margin="0,0,8,8" />
+                <Button Content="Rate (at the bottom of the page)" Click="OnRateClick" Margin="0,0,8,8" />
+                <Button Content="Share on Twitter" Click="OnTwitterClick" Margin="0,0,8,8" />
+            </WrapPanel>
+
+            <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Any problems or missing features?" FontSize="15" FontWeight="SemiBold" Foreground="#E8E8EE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="If you had any issues with BCU, or if you want to suggest a new feature, please check these links:" />
+                    <WrapPanel Orientation="Horizontal">
+                        <Button Content="Submit on GitHub (Need an account)" Click="OnGithubNewIssueClick" Margin="0,0,8,8" />
+                        <Button Content="Send feedback" Click="OnSendFeedbackClick" Margin="0,0,8,8" />
+                        <Button Content="Issues on GitHub" Click="OnGithubIssuesClick" Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Do you want to help?" FontSize="15" FontWeight="SemiBold" Foreground="#E8E8EE" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2"
+                               Text="You don't have to be a programmer to help! You can donate to speed up the updates, or translate BCU to your native language. All help is greatly appreciated!" />
+                    <WrapPanel Orientation="Horizontal">
+                        <Button Content="Translate BCU" Click="OnTranslateClick" Margin="0,0,8,8" />
+                        <Button Content="Donate" Click="OnDonateClick" Margin="0,0,8,8" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <CheckBox x:Name="NeverShowCheck" Content="Don't ever show this window again, ever" />
+            <Button Content="Close" MinWidth="110" HorizontalAlignment="Right" Classes="accent" Click="OnCloseClick" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

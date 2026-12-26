@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.UninstallProgressWindow"
+        Title="Uninstall progress - Bulk Crap Uninstaller" Width="980" Height="640" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="22,18,22,16" RowSpacing="10">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <Border Width="48" Height="48" CornerRadius="24" Background="#243447" VerticalAlignment="Center">
+                <TextBlock x:Name="HeaderGlyph" Text="&#xE896;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol"
+                           FontSize="22" Foreground="#4CC2FF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <TextBlock x:Name="StatusLabel" Text="Preparing..." FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#F3F3F3" />
+                <TextBlock x:Name="SubStatusLabel" FontSize="12" Foreground="#9A9AA4" TextTrimming="CharacterEllipsis"
+                           Text="Contents of this list will be uninstalled going from top to bottom." />
+            </StackPanel>
+        </Grid>
+
+        <ProgressBar Grid.Row="1" x:Name="Progress" Height="6" Minimum="0" Maximum="1" Value="0" />
+
+        <!-- Walk away banner -->
+        <Border Grid.Row="2" x:Name="WalkAwayBanner" IsVisible="False" Background="#223047" BorderBrush="#3B5A80"
+                BorderThickness="1" CornerRadius="6" Padding="12,8">
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="WalkAwayTitle" FontSize="13" FontWeight="SemiBold" Foreground="#D6E4F5" TextWrapping="Wrap" />
+                <TextBlock x:Name="WalkAwayText" FontSize="12" Foreground="#A9C1DD" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Toolbar + list -->
+        <Grid Grid.Row="3" RowDefinitions="Auto,*" RowSpacing="8">
+            <WrapPanel Grid.Row="0" Orientation="Horizontal">
+                <Button x:Name="SettingsButton" Content="Settings" Click="OnSettingsClick" Margin="0,0,6,6" />
+                <Button x:Name="PropertiesButton" Content="Properties" Click="OnPropertiesClick" Margin="0,0,6,6" />
+                <Button x:Name="FolderOpenButton" Content="Open install location" Click="OnFolderOpenClick" Margin="0,0,6,6" />
+                <Button x:Name="RunButton" Content="Run uninstaller" Click="OnRunClick" Margin="0,0,6,6" />
+                <Button x:Name="SkipButton" Content="Skip" Click="OnSkipClick" Margin="0,0,6,6" />
+                <Button x:Name="TerminateButton" Content="Terminate" Click="OnTerminateClick" Margin="0,0,6,6" />
+                <Button x:Name="ManualButton" Content="Uninstall manually" Click="OnManualUninstallClick" Margin="0,0,6,6" />
+                <Button x:Name="HelpButton" Content="Help" Click="OnHelpClick" Margin="0,0,6,6" />
+            </WrapPanel>
+
+            <Border Grid.Row="1" Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8">
+                <Grid RowDefinitions="Auto,*">
+                    <Grid Grid.Row="0" ColumnDefinitions="40,*,150,60,52" ColumnSpacing="6" Margin="12,8,12,6">
+                        <TextBlock Grid.Column="1" Text="Name" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        <TextBlock Grid.Column="2" Text="Status" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        <TextBlock Grid.Column="3" Text="Quiet" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        <TextBlock Grid.Column="4" Text="Id" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                    </Grid>
+                    <ListBox Grid.Row="1" x:Name="EntriesList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4"
+                             SelectionMode="Multiple" SelectionChanged="OnEntrySelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="40,*,150,60,52" ColumnSpacing="6" Margin="4,2">
+                                    <TextBlock Grid.Column="0" Text="{Binding StatusGlyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol"
+                                               FontSize="14" Foreground="{Binding StatusBrush}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Image Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding DisplayName}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#ECECF2" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding StatusText}" FontSize="12.5" Foreground="{Binding StatusBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="3" Text="{Binding QuietText}" FontSize="12.5" Foreground="#B4B4BE" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" Text="{Binding IdText}" FontSize="12" Foreground="#8C8C96" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+            <CheckBox x:Name="FinishSleepCheck" Grid.Column="0" Content="Put PC to sleep when done" IsCheckedChanged="OnSleepCheckChanged" />
+            <TextBlock x:Name="FooterHint" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="#8C8C96" TextTrimming="CharacterEllipsis"
+                       Text="If the process appears to be stuck you can click Skip or Terminate." />
+            <Button x:Name="CloseButton" Grid.Column="3" MinWidth="116" Padding="12,6" Click="OnCloseClick">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <TextBlock x:Name="CloseGlyph" Classes="glyph" Text="&#xE711;" />
+                    <TextBlock x:Name="CloseLabel" Text="Cancel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

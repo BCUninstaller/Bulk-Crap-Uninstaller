@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.AboutWindow"
+        Title="About BCUninstaller (Bulk Crap Uninstaller)" Width="720" Height="680" MinWidth="620" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="22,18,22,14" RowSpacing="12">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <Border Width="76" Height="76" CornerRadius="16" Background="#243447">
+                <TextBlock Text="B" FontSize="42" FontWeight="Bold" Foreground="#4CC2FF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <TextBlock Text="BCUninstaller (Bulk Crap Uninstaller)" FontSize="21" FontWeight="SemiBold" Foreground="#F3F3F3" />
+                <TextBlock Text="Remove large amounts of unwanted applications quickly" FontSize="12.5" Foreground="#9A9AA4" />
+                <TextBlock x:Name="CopyrightLabel" FontSize="12" Foreground="#8C8C96" Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="12" Margin="0,0,6,0">
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Program version" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <Grid ColumnDefinitions="170,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Version:" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="VersionLabel" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Creator:" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="CreatorLabel" FontSize="12.5" Foreground="#E8E8EE" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Is 64bit:" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="Is64Label" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Is installed:" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="IsInstalledLabel" FontSize="12.5" Foreground="#E8E8EE" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Architecture:" Foreground="#9A9AA4" FontSize="12.5" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="ArchitectureLabel" FontSize="12.5" Foreground="#E8E8EE" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Assets used" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <WrapPanel Orientation="Horizontal">
+                            <Button Classes="link" Content="ObjectListView" Tag="http://objectlistview.sourceforge.net" Click="OnLinkClick" />
+                            <Button Classes="link" Content="PortableSettingsProvider" Tag="http://www.codeproject.com/Articles/20917/Creating-a-Custom-Settings-Provider" Click="OnLinkClick" />
+                            <Button Classes="link" Content="Modern UI Icons" Tag="https://github.com/Templarian/WindowsIcons/" Click="OnLinkClick" />
+                            <Button Classes="link" Content="NBug" Tag="https://nbug.codeplex.com/" Click="OnLinkClick" />
+                            <Button Classes="link" Content="DotNetZip" Tag="http://dotnetzip.codeplex.com/" Click="OnLinkClick" />
+                            <Button Classes="link" Content="Task Scheduler Managed Wrapper" Tag="http://taskscheduler.codeplex.com/" Click="OnLinkClick" />
+                            <Button Classes="link" Content="TestStack.White" Tag="https://github.com/TestStack/White" Click="OnLinkClick" />
+                            <Button Classes="link" Content="es.exe (CLI for Everything)" Tag="https://www.voidtools.com/" Click="OnLinkClick" />
+                        </WrapPanel>
+                        <Button Classes="link" Content="Official webpage" Tag="https://www.bcuninstaller.com/" Click="OnLinkClick" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Translators" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                        <ItemsControl x:Name="TranslatorsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" FontSize="12.5" Foreground="#C8C8D0" Margin="0,1" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="Close" MinWidth="110" HorizontalAlignment="Right" Classes="accent" Click="OnCloseClick" />
+    </Grid>
+</Window>

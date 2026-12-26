@@ -1,0 +1,21 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.App"
+             RequestedThemeVariant="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Fluent dark accent color -->
+            <Color x:Key="SystemAccentColor">#4CC2FF</Color>
+            <Color x:Key="SystemAccentColorLight1">#66CCFF</Color>
+            <Color x:Key="SystemAccentColorLight2">#80D6FF</Color>
+            <Color x:Key="SystemAccentColorLight3">#99E0FF</Color>
+            <Color x:Key="SystemAccentColorDark1">#3FA9E0</Color>
+            <Color x:Key="SystemAccentColorDark2">#338FBF</Color>
+            <Color x:Key="SystemAccentColorDark3">#28769E</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+    <Application.Styles>
+        <FluentTheme DensityStyle="Compact" />
+        <StyleInclude Source="avares://BCUninstaller/Styles/FluentDark.axaml" />
+    </Application.Styles>
+</Application>

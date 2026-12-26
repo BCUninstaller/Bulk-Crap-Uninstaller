@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.TextInputDialog"
+        Width="520" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#FF202024" KeyDown="OnWindowKeyDown">
+    <StackPanel Margin="24,20" Spacing="10">
+        <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" FontSize="13.5" Foreground="#DEDEE5" LineHeight="20" />
+        <TextBox x:Name="InputBox" AcceptsReturn="False" TextWrapping="Wrap" MinHeight="34" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,10,0,0">
+            <Button x:Name="OkButton" Content="OK" MinWidth="96" Click="OnOkClick" Classes="accent" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="96" Click="OnCancelClick" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -12,6 +12,8 @@
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="BulkCrapUninstallerTests" />
+		<!-- Avalonia frontend (same assembly name as the WinForms frontend) reuses the filter/icon helper internals -->
+		<InternalsVisibleTo Include="BCUninstaller" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -20,7 +22,7 @@
 		<PackageReference Include="TaskScheduler" Version="2.12.2" />
 	</ItemGroup>
 	
-	<ItemGroup>
+	<ItemGroup Condition="'$(MSBuildRuntimeType)' != 'Core'">
 		<COMReference Include="Scripting">
 			<Guid>{420B2830-E718-11CF-893D-00A0C9054228}</Guid>
 			<VersionMajor>1</VersionMajor>
@@ -30,6 +32,11 @@
 			<Isolated>False</Isolated>
 			<EmbedInteropTypes>false</EmbedInteropTypes>
 		</COMReference>
+	</ItemGroup>
+
+	<!-- .NET SDK builds don't support COMReference; use a late-bound shim with the same runtime behavior instead. -->
+	<ItemGroup Condition="'$(MSBuildRuntimeType)' != 'Core'">
+		<Compile Remove="Factory\InfoAdders\ScriptingComShim.cs" />
 	</ItemGroup>
 	
 	<ItemGroup>
