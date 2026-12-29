@@ -239,7 +239,7 @@ namespace UninstallTools.Factory
                 var matchedEntry = cache.TryGetCachedItem(entry);
                 if (matchedEntry != null)
                 {
-                    infoAdder.CopyMissingInformation(entry, matchedEntry);
+                    infoAdder.CopyMissingInformation(entry, matchedEntry, preferLongerStrings: false);
                     hits++;
                 }
                 else
