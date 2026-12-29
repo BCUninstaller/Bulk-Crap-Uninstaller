@@ -156,7 +156,7 @@ namespace UninstallTools.Factory.InfoAdders
         /// </summary>
         /// <param name="baseEntry">Copy values to this object</param>
         /// <param name="entryToMerge">Copy from this object</param>
-        public void CopyMissingInformation(ApplicationUninstallerEntry baseEntry, ApplicationUninstallerEntry entryToMerge)
+        public void CopyMissingInformation(ApplicationUninstallerEntry baseEntry, ApplicationUninstallerEntry entryToMerge, bool preferLongerStrings = true)
         {
             // If one of these is not null it will be merged by loop below. If both are not null they need special logic.
             if (baseEntry.StartupEntries != null && entryToMerge.StartupEntries != null)
@@ -177,10 +177,11 @@ namespace UninstallTools.Factory.InfoAdders
                 else
                 {
                     // Copy new value to base entry if base doesn't have the value set, 
-                    // or if the values are strings and merged value is longer
+                    // or if the values are strings and merged value is longer (not for cached values, they can be outdated)
                     var oldValue = property.CompiledGet(baseEntry);
                     if (Equals(oldValue, property.Tag) || 
-                        newValue is string sNew && oldValue is string sOld && sNew.Length > sOld.Length)
+                        newValue is string sNew && oldValue is string sOld &&
+                        (sOld.Length == 0 || preferLongerStrings && sNew.Length > sOld.Length))
                     {
                         property.CompiledSet(baseEntry, newValue);
                     }
