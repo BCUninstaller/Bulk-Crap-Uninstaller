@@ -6,31 +6,21 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Enumeration;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Klocman.Extensions;
 using Klocman.IO;
-using Scripting;
-using File = System.IO.File;
 
 namespace UninstallTools.Factory.InfoAdders
 {
     public class FastSizeGenerator : IMissingInfoAdder
     {
-        private static readonly FileSystemObjectClass _fileSystemObject;
         private static bool _everythingAvailable;
 
         static FastSizeGenerator()
         {
-            try
-            {
-                _fileSystemObject = new FileSystemObjectClass();
-            }
-            catch (Exception ex)
-            {
-                Trace.WriteLine(@"FastSizeGenerator: Scripting.FileSystemObjectClass is not available - " + ex.Message);
-            }
-
             try
             {
                 if (EvGetSize(UninstallToolsGlobalConfig.AssemblyLocation).GetKbSize() == 0)
@@ -64,19 +54,38 @@ namespace UninstallTools.Factory.InfoAdders
                 }
             }
 
-            if (_fileSystemObject != null)
+            try
             {
-                try
-                {
-                    var folder = _fileSystemObject.GetFolder(target.InstallLocation);
-                    var size = new FileSize(Convert.ToInt64(folder.Size) / 1024);
-                    target.EstimatedSize = size;
-                }
-                catch (Exception ex)
-                {
-                    Trace.WriteLine(ex);
-                }
+                target.EstimatedSize = GetDirectorySize(target.InstallLocation);
             }
+            catch (Exception ex)
+            {
+                Trace.WriteLine(ex);
+            }
+        }
+
+        /// <summary>
+        /// Get total size of all files inside of the directory. Junctions and symbolic links inside of it are
+        /// not followed, so that files they point to are not counted more than once.
+        /// </summary>
+        internal static FileSize GetDirectorySize(string path)
+        {
+            var fileSizes = new FileSystemEnumerable<long>(path,
+                (ref FileSystemEntry entry) => entry.Length,
+                new EnumerationOptions
+                {
+                    RecurseSubdirectories = true,
+                    IgnoreInaccessible = true,
+                    AttributesToSkip = 0
+                })
+            {
+                ShouldIncludePredicate = (ref FileSystemEntry entry) => !entry.IsDirectory,
+                // Some reparse points are not links (e.g. OneDrive folders), those still have to be counted
+                ShouldRecursePredicate = (ref FileSystemEntry entry) =>
+                    (entry.Attributes & FileAttributes.ReparsePoint) == 0 || entry.ToFileSystemInfo().LinkTarget == null
+            };
+
+            return FileSize.FromBytes(fileSizes.Sum());
         }
 
         private static FileSize EvGetSize(string path)
