@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:BulkCrapUninstaller.Avalonia.Models"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.UninstallerTableView">
+    <UserControl.DataTemplates>
+        <!-- Group header -->
+        <DataTemplate DataType="models:GroupHeader">
+            <Border Background="#2B2B31" CornerRadius="4" Height="28" Margin="0,6,2,2" Padding="8,0" BorderBrush="#3A3A42" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="#D6D6DE" />
+                    <TextBlock Text="{Binding CountText}" FontSize="12" Foreground="#8C8C96" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- Table row: horizontal stack of cells -->
+        <DataTemplate DataType="models:UninstallerRow">
+            <Border Background="{Binding Background}" Height="30" ClipToBounds="True">
+                <ItemsControl ItemsSource="{Binding Cells}" Height="30">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Border>
+        </DataTemplate>
+
+        <!-- Name cell -->
+        <DataTemplate DataType="models:NameCellViewModel">
+            <Border Width="{Binding Column.Width}" Height="30" Padding="6,0,4,0" Background="Transparent" ToolTip.Tip="{Binding Tooltip}">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="5">
+                    <CheckBox Grid.Column="0" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsVisible="{Binding ShowCheckBox}"
+                              VerticalAlignment="Center" MinWidth="0" Padding="0" Margin="0,0,2,0" />
+                    <Image Grid.Column="1" Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="✎" IsVisible="{Binding HasCustomNote}" Foreground="#FFC83D" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="{Binding DisplayName}" FontSize="13" Foreground="#F0F0F4"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- Text cell -->
+        <DataTemplate DataType="models:TextCellViewModel">
+            <Border Width="{Binding Column.Width}" Height="30" Padding="6,0" Background="Transparent" ToolTip.Tip="{Binding Tooltip}">
+                <TextBlock Text="{Binding Text}" FontSize="12.5" Foreground="{Binding Foreground}"
+                           HorizontalAlignment="{Binding TextAlignment}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </Border>
+        </DataTemplate>
+
+        <!-- Rating cell -->
+        <DataTemplate DataType="models:RatingCellViewModel">
+            <Border Width="{Binding Column.Width}" Height="30" Padding="6,0" Background="Transparent" ToolTip.Tip="{Binding Tooltip}" Cursor="Hand">
+                <Grid VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="1" IsVisible="{Binding HasRating}">
+                        <TextBlock Text="{Binding FilledStarsText}" Foreground="#FFC83D" FontSize="13" />
+                        <TextBlock Text="{Binding EmptyStarsText}" Foreground="#565660" FontSize="13" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding DisplayText}" IsVisible="{Binding ShowPlaceholder}" FontSize="12" Foreground="#8C8C96" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid Background="#1C1C20">
+        <ScrollViewer x:Name="HorizontalScroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                      Background="Transparent">
+            <Grid RowDefinitions="Auto,*">
+                <Border Grid.Row="0" Background="#26262B" BorderBrush="#3A3A42" BorderThickness="0,0,0,1" Height="32">
+                    <ItemsControl x:Name="HeaderItems">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="{Binding Width}" BorderBrush="#3A3A42" BorderThickness="0,0,1,0" Background="Transparent">
+                                    <Button Classes="columnHeader" Click="OnHeaderClick" PointerPressed="OnHeaderPointerPressed"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                            CornerRadius="0" Padding="8,0" Height="31">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                            <TextBlock Text="{Binding Header}" FontSize="12" FontWeight="SemiBold" Foreground="#D0D0D8"
+                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding SortGlyph}" FontSize="10" Foreground="#4CC2FF" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Button>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                <ListBox Grid.Row="1" x:Name="RowsList" SelectionMode="Multiple" Background="Transparent"
+                         BorderThickness="0" Padding="0" CornerRadius="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         SelectionChanged="OnSelectionChanged" DoubleTapped="OnRowsDoubleTapped" />
+            </Grid>
+        </ScrollViewer>
+        <TextBlock x:Name="EmptyMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   FontSize="14" Foreground="#8C8C96" IsHitTestVisible="False" TextWrapping="Wrap"
+                   TextAlignment="Center" MaxWidth="420" />
+    </Grid>
+</UserControl>

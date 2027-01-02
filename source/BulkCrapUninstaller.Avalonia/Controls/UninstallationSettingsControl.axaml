@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.UninstallationSettingsControl">
+    <StackPanel Spacing="14">
+        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Quiet uninstallation" FontWeight="SemiBold" FontSize="13" Foreground="#D6D6DE" Margin="0,0,0,2" />
+                <CheckBox x:Name="CheckBoxAutoKillQuiet" Content="Automatically kill stuck quiet uninstallers" />
+                <CheckBox x:Name="CheckBoxRetryQuiet" Content="Retry failed quiet uninstallers once" />
+                <CheckBox x:Name="CheckBoxGenerate" Content="Generate missing quiet uninstallers if possible" />
+                <CheckBox x:Name="CheckBoxGenerateStuck" Content="Automatically kill if stuck waiting for user input" Margin="22,0,0,0" />
+                <CheckBox x:Name="CheckBoxAutoDaemon" Content="Monitor &quot;silent&quot; uninstallers for popups or other stalls and automatize them (run automatizer daemon)" />
+            </StackPanel>
+        </Border>
+
+        <Border Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <StackPanel Spacing="6">
+                <TextBlock Text="General settings" FontWeight="SemiBold" FontSize="13" Foreground="#D6D6DE" Margin="0,0,0,2" />
+                <CheckBox x:Name="CheckBoxShutdown" Content="Prevent system shutdown/restart" />
+                <CheckBox x:Name="CheckBoxRestorePoint" Content="Create a restore point before uninstalling" />
+                <CheckBox x:Name="CheckBoxConcurrent" Content="Automatically run uninstallers concurrently (if possible)" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="22,0,0,0">
+                    <TextBlock Text="Max number of running uninstallers:" VerticalAlignment="Center" FontSize="12.5" Foreground="#B8B8C2" />
+                    <NumericUpDown x:Name="MaxConcurrentBox" Minimum="1" Maximum="16" Increment="1" Width="120" FormatString="0" />
+                </StackPanel>
+                <CheckBox x:Name="CheckBoxConcurrentOneLoud" Content="Only one loud uninstaller at a time" Margin="22,0,0,0" />
+                <CheckBox x:Name="CheckBoxManualNoCollisionProtection" Content="Disable collision prevention when running uninstallers manually" />
+                <CheckBox x:Name="CheckBoxBatchSortQuiet" Content="Intelligent uninstaller sorting" />
+                <CheckBox x:Name="CheckBoxDiisableProtection" Content="Disable protection" />
+                <CheckBox x:Name="CheckBoxSimulate" Content="Simulate uninstallation" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

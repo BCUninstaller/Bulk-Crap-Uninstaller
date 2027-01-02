@@ -15,6 +15,8 @@ Bulk Crap Uninstaller is licensed under Apache 2.0 open source license, and can 
 
 [Read the online documentation](https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html) if you have any questions or issues (the help file included with all releases). If you didn't find an answer to your question, feel free to [open a new issue](https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new).
 
+## Avalonia Fluent (dark) UI
+This repository also contains an Avalonia 11 frontend with a Fluent Design dark theme. It replaces the WinForms UI while keeping all functionality (same engine, settings, filters and dialogs). See [doc/AVALONIA_UI.md](doc/AVALONIA_UI.md) for details and build instructions.
 ## Download
 You can get the latest version from the releases page. Alternatively you can download it from one of these hosts:
 - [Download from dAppCDN](https://dappcdn.com/download/utilities/bulk-crap-uninstaller)

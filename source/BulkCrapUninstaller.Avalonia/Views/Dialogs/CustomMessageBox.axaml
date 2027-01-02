@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.CustomMessageBox"
+        Width="580" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#FF202024" MinHeight="120"
+        KeyDown="OnWindowKeyDown">
+    <Grid RowDefinitions="Auto,Auto,Auto" Margin="24,22,24,20">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+            <Image x:Name="IconImage" Width="40" Height="40" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1" Spacing="10">
+                <TextBlock x:Name="HeadingText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#F5F5F5" />
+                <TextBlock x:Name="ExplanationText" FontSize="13" Foreground="#B8B8C2" TextWrapping="Wrap" LineHeight="19" />
+                <Border x:Name="DetailsBorder" Background="#FF2A2A30" BorderBrush="#FF3B3B43" BorderThickness="1"
+                        CornerRadius="6" Padding="12,10" MaxHeight="260">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="DetailsText" FontSize="13" TextWrapping="Wrap" Foreground="#DEDEE5" LineHeight="19" />
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <CheckBox x:Name="RememberCheckBox" Grid.Row="1" Margin="58,14,0,0" Content="Remember my choice"
+                  Checked="OnRememberChanged" Unchecked="OnRememberChanged" IsVisible="False" />
+
+        <StackPanel x:Name="ButtonPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Spacing="8" Margin="0,22,0,0">
+            <Button x:Name="LeftButton" MinWidth="100" Click="OnLeftClick" />
+            <Button x:Name="MiddleButton" MinWidth="100" Click="OnMiddleClick" />
+            <Button x:Name="RightButton" MinWidth="100" Click="OnRightClick" />
+        </StackPanel>
+    </Grid>
+</Window>

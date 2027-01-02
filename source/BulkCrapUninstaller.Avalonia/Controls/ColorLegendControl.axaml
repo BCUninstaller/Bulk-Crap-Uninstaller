@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.ColorLegendControl">
+    <Border Background="#F026262B" BorderBrush="#3A3A42" BorderThickness="1" CornerRadius="8" Padding="10,8,8,9">
+        <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock Text="COLOR LEGEND" FontSize="10" FontWeight="SemiBold" Foreground="#8C8C96" VerticalAlignment="Center" />
+                <TextBlock x:Name="DragHint" Grid.Column="1" Text="· drag to move" FontSize="10" Foreground="#6E6E78" VerticalAlignment="Center" Margin="6,0,8,0" IsVisible="False" />
+                <Button Grid.Column="2" Classes="iconButton" Content="✕" ToolTip.Tip="Hide legend" Click="OnCloseClick" />
+            </Grid>
+            <StackPanel Spacing="4">
+                <StackPanel x:Name="VerifiedRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="VerifiedChip" Width="12" Height="12" CornerRadius="3" Background="#FF2F6B47" VerticalAlignment="Center" />
+                    <TextBlock Text="Verified uninstaller" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel x:Name="UnverifiedRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="UnverifiedChip" Width="12" Height="12" CornerRadius="3" Background="#FF335C8F" VerticalAlignment="Center" />
+                    <TextBlock Text="Unverified uninstaller" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel x:Name="InvalidRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="InvalidChip" Width="12" Height="12" CornerRadius="3" Background="#FF4A4A54" VerticalAlignment="Center" />
+                    <TextBlock Text="Invalid / missing uninstaller" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel x:Name="OrphanedRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="OrphanedChip" Width="12" Height="12" CornerRadius="3" Background="#FF8A3B2F" VerticalAlignment="Center" />
+                    <TextBlock Text="Unregistered application" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel x:Name="WinFeatureRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="WinFeatureChip" Width="12" Height="12" CornerRadius="3" Background="#FF5D3F92" VerticalAlignment="Center" />
+                    <TextBlock Text="Windows feature" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel x:Name="StoreAppRow" Orientation="Horizontal" Spacing="7">
+                    <Border x:Name="StoreAppChip" Width="12" Height="12" CornerRadius="3" Background="#FF24697A" VerticalAlignment="Center" />
+                    <TextBlock Text="Windows Store app" FontSize="11.5" Foreground="#C8C8D0" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

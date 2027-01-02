@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.AdvancedClipboardCopyWindow"
+        Title="Copy information to clipboard" Width="700" Height="580" MinWidth="560" MinHeight="440"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="22,18,22,14" RowSpacing="12">
+        <Border Grid.Row="0" Background="#232327" BorderBrush="#33333A" BorderThickness="1" CornerRadius="8" Padding="16,12">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Pattern" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                <TextBlock FontSize="12" Foreground="#9A9AA4" TextWrapping="Wrap"
+                           Text="Type any text and insert application properties using {PropertyName}. Each selected application produces one line." />
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <TextBox x:Name="PatternBox" TextChanged="OnPatternChanged" />
+                    <ComboBox x:Name="InsertCombo" Grid.Column="1" Width="220" SelectionChanged="OnInsertChanged" />
+                    <CheckBox x:Name="UnescapeCheck" Grid.Column="2" Content="Unescape" IsCheckedChanged="OnOptionChanged" VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                <TextBlock Text="Results" FontWeight="SemiBold" FontSize="13.5" Foreground="#D6D6DE" />
+                <TextBox Grid.Row="1" x:Name="ResultsBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                         FontFamily="Cascadia Mono, Consolas, Courier New" FontSize="12.5"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <Button Grid.Column="0" Content="Help" MinWidth="84" Click="OnHelpClick" />
+            <Button Grid.Column="2" Content="Close" MinWidth="96" Click="OnCloseClick" />
+            <Button Grid.Column="3" Content="Copy all" MinWidth="110" Classes="accent" Click="OnCopyClick" />
+        </Grid>
+    </Grid>
+</Window>

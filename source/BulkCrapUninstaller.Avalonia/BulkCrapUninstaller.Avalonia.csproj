@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<AssemblyName>BCUninstaller</AssemblyName>
+		<RootNamespace>BulkCrapUninstaller</RootNamespace>
+		<StartupObject>BulkCrapUninstaller.Program</StartupObject>
+		<OutputPath>..\..\bin\$(Configuration)\Avalonia\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<ApplicationIcon>..\BulkCrapUninstaller\Resources\logo.ico</ApplicationIcon>
+		<Product>Bulk Crap Uninstaller (Avalonia)</Product>
+		<AssemblyTitle>Remove large amounts of unwanted applications quickly</AssemblyTitle>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		<AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CA1416</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.3.24" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+		<PackageReference Include="Avalonia.Diagnostics" Version="11.3.24" Condition="'$(Configuration)' == 'Debug'" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\KlocTools\KlocTools.csproj" />
+		<ProjectReference Include="..\NBug_custom\NBug.csproj" />
+		<ProjectReference Include="..\NetSettingBinder\NetSettingBinder.csproj" />
+		<ProjectReference Include="..\PortableSettingsProvider\PortableSettingsProvider.csproj" />
+		<ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
+	</ItemGroup>
+
+	<!-- Non-UI code shared with the WinForms frontend. Only the presentation layer is reimplemented in Avalonia. -->
+	<ItemGroup>
+		<Compile Include="..\BulkCrapUninstaller\Properties\Settings.cs" Link="Properties\Settings.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Properties\Localisable.Designer.cs" Link="Properties\Localisable.Designer.cs" />
+		<Compile Include="..\BulkCrapUninstaller\CultureConfigurator.cs" Link="Shared\CultureConfigurator.cs" />
+		<Compile Include="..\BulkCrapUninstaller\NBugConfigurator.cs" Link="Shared\NBugConfigurator.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\ApplicationList\CertificateCache.cs" Link="Shared\CertificateCache.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\ApplicationList\UninstallerListPostProcesser.cs" Link="Shared\UninstallerListPostProcesser.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Ratings\RatingEntry.cs" Link="Shared\RatingEntry.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Ratings\UninstallerRating.cs" Link="Shared\UninstallerRating.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Ratings\UninstallerRatingManager.cs" Link="Shared\UninstallerRatingManager.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Ratings\UninstallerRatingManager.Utils.cs" Link="Shared\UninstallerRatingManager.Utils.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tools\LocalizedX509Certificate.cs" Link="Shared\LocalizedX509Certificate.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tools\StartupArgumentTools.cs" Link="Shared\StartupArgumentTools.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tracking\DatabaseStatSender.cs" Link="Shared\DatabaseStatSender.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tracking\EventHook.cs" Link="Shared\EventHook.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tracking\SingleEventHook.cs" Link="Shared\SingleEventHook.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\Tracking\UsageManager.cs" Link="Shared\UsageManager.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Functions\AppPropertiesGatherer.cs" Link="Shared\AppPropertiesGatherer.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Forms\UninstallerListDoubleClickAction.cs" Link="Shared\UninstallerListDoubleClickAction.cs" />
+		<Compile Include="..\BulkCrapUninstaller\Controls\ClipboardCopyItem.cs" Link="Shared\ClipboardCopyItem.cs" />
+	</ItemGroup>
+
+	<!-- Localised strings (satellite resources keep the original translations working). -->
+	<ItemGroup>
+		<EmbeddedResource Include="..\BulkCrapUninstaller\Properties\Localisable.resx" Link="Properties\Localisable.resx" />
+		<EmbeddedResource Include="..\BulkCrapUninstaller\Properties\Localisable.*.resx" Exclude="..\BulkCrapUninstaller\Properties\Localisable.Designer.cs;..\BulkCrapUninstaller\Properties\Localisable.resx" Link="Properties\%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- Icons and images from the original app, exposed as avares:// resources. -->
+	<ItemGroup>
+		<AvaloniaResource Include="..\BulkCrapUninstaller\Resources\*.png" Link="Assets\%(Filename)%(Extension)" />
+		<AvaloniaResource Include="..\BulkCrapUninstaller\Resources\logo.ico" Link="Assets\logo.ico" />
+	</ItemGroup>
+
+	<!-- Files that must sit next to the executable at runtime (help, licence, default filter list, etc.) -->
+	<ItemGroup>
+		<Content Include="..\..\NOTICE" Link="NOTICE" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+		<Content Include="..\..\PrivacyPolicy.txt" Link="PrivacyPolicy.txt" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+		<Content Include="..\..\Licence.txt" Link="Licence.txt" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+		<Content Include="..\..\doc\BCU_manual.html" Link="BCU_manual.html" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+		<Content Include="..\es.exe" Link="es.exe" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+		<Content Include="..\BulkCrapUninstaller\Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab" Link="Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab" CopyToOutputDirectory="PreserveNewest" Visible="False" />
+	</ItemGroup>
+</Project>

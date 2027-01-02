@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.PropertiesSidebarControl">
+    <StackPanel Spacing="14" Margin="0,4,0,8">
+        <StackPanel Spacing="4">
+            <TextBlock Text="LIST VIEW SETTINGS" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" Margin="4,0,0,2" />
+            <CheckBox x:Name="CheckBoxViewCheckboxes" Content="Select using checkboxes" />
+            <CheckBox x:Name="CheckBoxViewGroups" Content="Show items in groups" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="FILTERING" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" Margin="4,0,0,2" />
+            <CheckBox x:Name="CheckBoxListHideMicrosoft" Content="Hide published by Microsoft" />
+            <CheckBox x:Name="CheckBoxShowStoreApps" Content="Show Windows Store apps" />
+            <CheckBox x:Name="CheckBoxWinFeature" Content="Show Windows features" />
+            <CheckBox x:Name="CheckBoxShowUpdates" Content="Show updates" />
+            <CheckBox x:Name="CheckBoxListSysComp" Content="Show system components" />
+            <CheckBox x:Name="CheckBoxListProtected" Content="Show protected items" />
+            <CheckBox x:Name="CheckBoxTweaks" Content="Show tweaks" />
+            <CheckBox x:Name="CheckBoxOrphans" Content="Show unregistered applications" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="ADVANCED" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" Margin="4,0,0,2" />
+            <CheckBox x:Name="CheckBoxInvalidTest" Content="Highlight missing uninstallers" />
+            <CheckBox x:Name="CheckBoxCertTest" Content="Highlight certified uninstallers" />
+            <CheckBox x:Name="CheckBoxHighlightSpecial" Content="Highlight special uninstallers" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,100 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.PropertiesWindow"
+        Title="Properties - Bulk Crap Uninstaller" Width="900" Height="640" MinWidth="680" MinHeight="460"
+        WindowStartupLocation="CenterOwner" Background="#FF1C1C20" Icon="/Assets/logo.ico"
+        KeyDown="OnWindowKeyDown">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20,16,20,14" RowSpacing="10">
+        <TextBlock x:Name="AppHeading" Grid.Row="0" FontSize="18" FontWeight="SemiBold" Foreground="#F3F3F3" TextTrimming="CharacterEllipsis" />
+        <TabControl x:Name="AppsTabs" Grid.Row="0" IsVisible="False" SelectionChanged="OnAppTabChanged" />
+
+        <TabControl Grid.Row="1" x:Name="PagesTabs" SelectionChanged="OnPageTabChanged" Padding="0">
+            <TabItem Header="Overview">
+                <Border Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8" Margin="0,6,0,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="260,*" Margin="14,8,14,6">
+                            <TextBlock x:Name="OverviewCol1Header" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock x:Name="OverviewCol2Header" Grid.Column="1" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        </Grid>
+                        <ListBox Grid.Row="1" x:Name="OverviewList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4" SelectionMode="Multiple">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="260,*" Margin="4,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#A8A8B2" VerticalAlignment="Top" TextWrapping="Wrap" />
+                                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12.5" Foreground="#E8E8EE" TextWrapping="Wrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Uninstaller information">
+                <Border Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8" Margin="0,6,0,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="260,*" Margin="14,8,14,6">
+                            <TextBlock x:Name="FileInfoCol1Header" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock x:Name="FileInfoCol2Header" Grid.Column="1" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        </Grid>
+                        <ListBox Grid.Row="1" x:Name="FileInfoList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4" SelectionMode="Multiple">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="260,*" Margin="4,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#A8A8B2" VerticalAlignment="Top" TextWrapping="Wrap" />
+                                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12.5" Foreground="#E8E8EE" TextWrapping="Wrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Registry">
+                <Border Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8" Margin="0,6,0,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="260,*" Margin="14,8,14,6">
+                            <TextBlock x:Name="RegistryCol1Header" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock x:Name="RegistryCol2Header" Grid.Column="1" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        </Grid>
+                        <ListBox Grid.Row="1" x:Name="RegistryList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4" SelectionMode="Multiple">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="260,*" Margin="4,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#A8A8B2" VerticalAlignment="Top" TextWrapping="Wrap" />
+                                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12.5" Foreground="#E8E8EE" TextWrapping="Wrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Certificate">
+                <Border Background="#202024" BorderBrush="#32323A" BorderThickness="1" CornerRadius="8" Margin="0,6,0,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="260,*" Margin="14,8,14,6">
+                            <TextBlock x:Name="CertificateCol1Header" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                            <TextBlock x:Name="CertificateCol2Header" Grid.Column="1" FontSize="11" FontWeight="SemiBold" Foreground="#8C8C96" />
+                        </Grid>
+                        <ListBox Grid.Row="1" x:Name="CertificateList" Background="Transparent" BorderThickness="0" Padding="4,0,4,4" SelectionMode="Multiple">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="260,*" Margin="4,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#A8A8B2" VerticalAlignment="Top" TextWrapping="Wrap" />
+                                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12.5" Foreground="#E8E8EE" TextWrapping="Wrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+            <Button Grid.Column="0" Content="Copy to clipboard" Click="OnCopyClick" />
+            <Button Grid.Column="1" Content="Save to file..." Click="OnSaveClick" />
+            <Button Grid.Column="3" Content="Close" MinWidth="100" Click="OnCloseClick" />
+        </Grid>
+    </Grid>
+</Window>

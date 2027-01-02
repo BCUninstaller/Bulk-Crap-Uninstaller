@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BulkCrapUninstaller.Avalonia.Views.Dialogs.LoadingDialogWindow"
+        Width="460" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="#FF202024"
+        Closing="OnWindowClosing" KeyDown="OnWindowKeyDown">
+    <StackPanel Margin="24,20" Spacing="10">
+        <TextBlock x:Name="StatusLabel" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#F3F3F3" Text="Working..." />
+        <ProgressBar x:Name="MainProgress" Height="6" MinHeight="6" Minimum="0" Maximum="1" Value="0" IsIndeterminate="True" />
+        <TextBlock x:Name="SubStatusLabel" FontSize="12" TextWrapping="Wrap" Foreground="#B4B4BE" IsVisible="False" />
+        <ProgressBar x:Name="SubProgress" Height="4" MinHeight="4" Minimum="0" Maximum="1" Value="0" IsVisible="False" IsIndeterminate="True" />
+        <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+            <TextBlock x:Name="HintLabel" FontSize="12" Foreground="#8C8C96" VerticalAlignment="Center"
+                       Text="This can take a few moments..." />
+            <Button x:Name="CancelButton" Grid.Column="1" Content="Cancel" MinWidth="92" Click="OnCancelClick" IsVisible="False" />
+        </Grid>
+    </StackPanel>
+</Window>

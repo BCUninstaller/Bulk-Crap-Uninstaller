@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BulkCrapUninstaller.Avalonia.Controls.ProcessWaiterControl">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="12.5" Foreground="#B8B8C2" LineHeight="18"
+                   Text="The following processes might be using files that will now be uninstalled, please close them before continuing. If you decide not to close them, uninstallation of some items might fail or cause problems. You might also lose any unsaved data opened in those applications." />
+        <Border Grid.Row="1" Background="#252529" BorderBrush="#3A3A42" BorderThickness="1" CornerRadius="6">
+            <ListBox x:Name="ProcessList" Background="Transparent" BorderThickness="0" SelectionChanged="OnSelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Image Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Name}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding IdText}" FontSize="11" Foreground="#8C8C96" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="IgnoreButton" Content="Ignore" MinWidth="84" Click="OnIgnoreClick" />
+            <Button x:Name="CancelButton" Content="Cancel" MinWidth="84" Click="OnCancelClick" />
+            <Button x:Name="KillButton" Content="Kill" MinWidth="84" Click="OnKillClick" />
+            <Button x:Name="KillAllButton" Content="Kill all" MinWidth="84" Click="OnKillAllClick" />
+        </StackPanel>
+    </Grid>
+</UserControl>
